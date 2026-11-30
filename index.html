@@ -64,15 +64,15 @@
       </button>
       <nav class="bug-nav" id="chapters" aria-label="Chapters">
         <ol>
-          <li><a href="#top" data-nav="top" aria-current="true">Pre-match</a></li>
+          <li><a href="#top" data-nav="top" aria-current="location">Pre-match</a></li>
           <li><a href="#work" data-nav="work">First half</a></li>
           <li><a href="#about" data-nav="about">Half-time</a></li>
           <li><a href="#experience" data-nav="experience">Second half</a></li>
           <li><a href="#contact" data-nav="contact">Full time</a></li>
         </ol>
       </nav>
+      <a class="cta-top" href="#contact">Get in touch</a>
     </header>
-    <a class="cta-top" href="#contact" data-intro="cta">Get in touch</a>
 
     <main id="main">
       <!-- 00' Pre-match -->
@@ -128,8 +128,7 @@
           </p>
           <div class="prematch-foot">
             <div class="l3 l3-hero">
-              <p class="l3-strap"><span>On air</span><span>Paris</span></p>
-              <p class="l3-name">Nicolas Bousset</p>
+              <div class="l3-head"><p class="l3-name">Nicolas Bousset</p><p class="l3-strap"><span>On air</span><span>Paris</span></p></div>
               <p class="l3-desc">UI Creative Director</p>
             </div>
             <a class="kickoff" href="#work">
@@ -148,129 +147,137 @@
         </header>
         <div class="replays">
           <article class="replay" data-minute="6">
-            <a class="replay-link" href="project-ac-milan-2026/">
+            <a class="replay-link" href="project-ac-milan-2026/" aria-labelledby="t-ac-milan-2026" aria-describedby="d-ac-milan-2026">
               <figure class="replay-frame">
                 <img src="images/ac-milan-2026/cover.webp" alt="AC Milan 2026 app and web screens" width="2544" height="1090" loading="eager" decoding="async" />
                 <span class="replay-badge" aria-hidden="true"><span class="replay-badge-mark"></span>Replay</span>
                 <span class="replay-minute" aria-hidden="true">6'</span>
               </figure>
               <div class="l3">
-                <p class="l3-strap"><span>2026</span><span>Club</span></p>
-                <h3 class="l3-name">AC Milan 2026</h3>
-                <p class="l3-desc">Second digital transformation for AC Milan: redesigning the club&#x27;s entire digital ecosystem across web and mobile platforms.</p>
-                <ul class="l3-tags" aria-label="Disciplines"><li>Creative Direction</li><li>UI Design</li><li>Web</li><li>App</li><li>Design System</li></ul>
+                <div class="l3-head"><h3 class="l3-name" id="t-ac-milan-2026">AC Milan 2026</h3><p class="l3-strap"><span>2026</span><span>Club</span></p></div>
+                <div class="l3-body">
+                  <p class="l3-desc" id="d-ac-milan-2026">Second digital transformation for AC Milan: redesigning the club&#x27;s entire digital ecosystem across web and mobile platforms.</p>
+                  <ul class="l3-tags" aria-label="Disciplines"><li>Creative Direction</li><li>UI Design</li><li>Web</li><li>App</li><li>Design System</li></ul>
+                </div>
                 <span class="l3-cta">Watch the full replay<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg></span>
               </div>
             </a>
           </article>
           <article class="replay" data-minute="11">
-            <a class="replay-link" href="project-bein-sports/">
+            <a class="replay-link" href="project-bein-sports/" aria-labelledby="t-bein-sports" aria-describedby="d-bein-sports">
               <figure class="replay-frame">
                 <img src="images/bein-sports/cover.webp" alt="beIN Sports News platform screens" width="2544" height="1090" loading="lazy" decoding="async" />
                 <span class="replay-badge" aria-hidden="true"><span class="replay-badge-mark"></span>Replay</span>
                 <span class="replay-minute" aria-hidden="true">11'</span>
               </figure>
               <div class="l3">
-                <p class="l3-strap"><span>2023</span><span>Media</span></p>
-                <h3 class="l3-name">beIN Sports</h3>
-                <p class="l3-desc">Full redesign of beIN Sports News digital platforms, delivering a modern, content-first experience for one of the world&#x27;s largest sports broadcasters.</p>
-                <ul class="l3-tags" aria-label="Disciplines"><li>Creative Direction</li><li>UI Design</li><li>Web</li><li>App</li><li>Design System</li></ul>
+                <div class="l3-head"><h3 class="l3-name" id="t-bein-sports">beIN Sports</h3><p class="l3-strap"><span>2023</span><span>Media</span></p></div>
+                <div class="l3-body">
+                  <p class="l3-desc" id="d-bein-sports">Full redesign of beIN Sports News digital platforms, delivering a modern, content-first experience for one of the world&#x27;s largest sports broadcasters.</p>
+                  <ul class="l3-tags" aria-label="Disciplines"><li>Creative Direction</li><li>UI Design</li><li>Web</li><li>App</li><li>Design System</li></ul>
+                </div>
                 <span class="l3-cta">Watch the full replay<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg></span>
               </div>
             </a>
           </article>
           <article class="replay" data-minute="17">
-            <a class="replay-link" href="project-icc/">
+            <a class="replay-link" href="project-icc/" aria-labelledby="t-icc" aria-describedby="d-icc">
               <figure class="replay-frame">
                 <img src="images/icc/cover.webp" alt="ICC editorial hub and matchcenter screens" width="2544" height="1090" loading="lazy" decoding="async" />
                 <span class="replay-badge" aria-hidden="true"><span class="replay-badge-mark"></span>Replay</span>
                 <span class="replay-minute" aria-hidden="true">17'</span>
               </figure>
               <div class="l3">
-                <p class="l3-strap"><span>2023</span><span>Federation</span></p>
-                <h3 class="l3-name">International Cricket Council</h3>
-                <p class="l3-desc">Full redesign of the ICC&#x27;s digital platforms for 2.5 billion cricket fans: editorial hubs, tournament centres, and live matchcenters.</p>
-                <ul class="l3-tags" aria-label="Disciplines"><li>Creative Direction</li><li>UI/UX Design</li><li>Web</li><li>App</li></ul>
+                <div class="l3-head"><h3 class="l3-name" id="t-icc">International Cricket Council</h3><p class="l3-strap"><span>2023</span><span>Federation</span></p></div>
+                <div class="l3-body">
+                  <p class="l3-desc" id="d-icc">Full redesign of the ICC&#x27;s digital platforms for 2.5 billion cricket fans: editorial hubs, tournament centres, and live matchcenters.</p>
+                  <ul class="l3-tags" aria-label="Disciplines"><li>Creative Direction</li><li>UI/UX Design</li><li>Web</li><li>App</li></ul>
+                </div>
                 <span class="l3-cta">Watch the full replay<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg></span>
               </div>
             </a>
           </article>
           <article class="replay" data-minute="22">
-            <a class="replay-link" href="project-qatar-2022/">
+            <a class="replay-link" href="project-qatar-2022/" aria-labelledby="t-qatar-2022" aria-describedby="d-qatar-2022">
               <figure class="replay-frame">
                 <img src="images/qatar-2022/cover.webp" alt="Qatar 2022 hospitality app screens" width="2544" height="1090" loading="lazy" decoding="async" />
                 <span class="replay-badge" aria-hidden="true"><span class="replay-badge-mark"></span>Replay</span>
                 <span class="replay-minute" aria-hidden="true">22'</span>
               </figure>
               <div class="l3">
-                <p class="l3-strap"><span>2022</span><span>Hospitality App</span></p>
-                <h3 class="l3-name">Qatar 2022</h3>
-                <p class="l3-desc">Dedicated second-screen digital product for the FIFA World Cup 2022 in Qatar, serving fans on-site with live data and hospitality features.</p>
-                <ul class="l3-tags" aria-label="Disciplines"><li>Creative Direction</li><li>UI/UX Design</li><li>App</li></ul>
+                <div class="l3-head"><h3 class="l3-name" id="t-qatar-2022">Qatar 2022</h3><p class="l3-strap"><span>2022</span><span>Hospitality App</span></p></div>
+                <div class="l3-body">
+                  <p class="l3-desc" id="d-qatar-2022">Dedicated second-screen digital product for the FIFA World Cup 2022 in Qatar, serving fans on-site with live data and hospitality features.</p>
+                  <ul class="l3-tags" aria-label="Disciplines"><li>Creative Direction</li><li>UI/UX Design</li><li>App</li></ul>
+                </div>
                 <span class="l3-cta">Watch the full replay<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg></span>
               </div>
             </a>
           </article>
           <article class="replay" data-minute="28">
-            <a class="replay-link" href="project-the-open/">
+            <a class="replay-link" href="project-the-open/" aria-labelledby="t-the-open" aria-describedby="d-the-open">
               <figure class="replay-frame">
                 <img src="images/the-open/cover.webp" alt="The Open championship app screens" width="2544" height="1090" loading="lazy" decoding="async" />
                 <span class="replay-badge" aria-hidden="true"><span class="replay-badge-mark"></span>Replay</span>
                 <span class="replay-minute" aria-hidden="true">28'</span>
               </figure>
               <div class="l3">
-                <p class="l3-strap"><span>2021</span><span>Competition</span></p>
-                <h3 class="l3-name">The Open</h3>
-                <p class="l3-desc">Championship app for golf&#x27;s oldest major: real-time leaderboards, live content, and editorial depth.</p>
-                <ul class="l3-tags" aria-label="Disciplines"><li>UI/UX Design</li><li>App</li></ul>
+                <div class="l3-head"><h3 class="l3-name" id="t-the-open">The Open</h3><p class="l3-strap"><span>2021</span><span>Competition</span></p></div>
+                <div class="l3-body">
+                  <p class="l3-desc" id="d-the-open">Championship app for golf&#x27;s oldest major: real-time leaderboards, live content, and editorial depth.</p>
+                  <ul class="l3-tags" aria-label="Disciplines"><li>UI/UX Design</li><li>App</li></ul>
+                </div>
                 <span class="l3-cta">Watch the full replay<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg></span>
               </div>
             </a>
           </article>
           <article class="replay" data-minute="33">
-            <a class="replay-link" href="project-rmc-sport/">
+            <a class="replay-link" href="project-rmc-sport/" aria-labelledby="t-rmc-sport" aria-describedby="d-rmc-sport">
               <figure class="replay-frame">
                 <img src="images/rmc-sport/cover.webp" alt="RMC Sport streaming platform screens" width="2544" height="1090" loading="lazy" decoding="async" />
                 <span class="replay-badge" aria-hidden="true"><span class="replay-badge-mark"></span>Replay</span>
                 <span class="replay-minute" aria-hidden="true">33'</span>
               </figure>
               <div class="l3">
-                <p class="l3-strap"><span>2020</span><span>Media &amp; Broadcast</span></p>
-                <h3 class="l3-name">RMC Sport</h3>
-                <p class="l3-desc">End-to-end streaming platform for Altice Media: live channels, on-demand replays, and documentaries across TV, web, and mobile.</p>
-                <ul class="l3-tags" aria-label="Disciplines"><li>Creative Direction</li><li>UI/UX Design</li><li>Web</li><li>App</li><li>TV</li></ul>
+                <div class="l3-head"><h3 class="l3-name" id="t-rmc-sport">RMC Sport</h3><p class="l3-strap"><span>2020</span><span>Media &amp; Broadcast</span></p></div>
+                <div class="l3-body">
+                  <p class="l3-desc" id="d-rmc-sport">End-to-end streaming platform for Altice Media: live channels, on-demand replays, and documentaries across TV, web, and mobile.</p>
+                  <ul class="l3-tags" aria-label="Disciplines"><li>Creative Direction</li><li>UI/UX Design</li><li>Web</li><li>App</li><li>TV</li></ul>
+                </div>
                 <span class="l3-cta">Watch the full replay<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg></span>
               </div>
             </a>
           </article>
           <article class="replay" data-minute="39">
-            <a class="replay-link" href="project-scg/">
+            <a class="replay-link" href="project-scg/" aria-labelledby="t-scg" aria-describedby="d-scg">
               <figure class="replay-frame">
                 <img src="images/scg/cover.webp" alt="Sydney Cricket Ground companion app screens" width="2544" height="1090" loading="lazy" decoding="async" />
                 <span class="replay-badge" aria-hidden="true"><span class="replay-badge-mark"></span>Replay</span>
                 <span class="replay-minute" aria-hidden="true">39'</span>
               </figure>
               <div class="l3">
-                <p class="l3-strap"><span>2020</span><span>Sports Venue</span></p>
-                <h3 class="l3-name">Sydney Cricket Ground</h3>
-                <p class="l3-desc">Digital fan experience for one of Australia&#x27;s most iconic venues: match-day companion app with live stats, wayfinding, and in-seat ordering.</p>
-                <ul class="l3-tags" aria-label="Disciplines"><li>UI Design</li><li>App</li></ul>
+                <div class="l3-head"><h3 class="l3-name" id="t-scg">Sydney Cricket Ground</h3><p class="l3-strap"><span>2020</span><span>Sports Venue</span></p></div>
+                <div class="l3-body">
+                  <p class="l3-desc" id="d-scg">Digital fan experience for one of Australia&#x27;s most iconic venues: match-day companion app with live stats, wayfinding, and in-seat ordering.</p>
+                  <ul class="l3-tags" aria-label="Disciplines"><li>UI Design</li><li>App</li></ul>
+                </div>
                 <span class="l3-cta">Watch the full replay<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg></span>
               </div>
             </a>
           </article>
           <article class="replay" data-minute="44">
-            <a class="replay-link" href="project-ac-milan-2015/">
+            <a class="replay-link" href="project-ac-milan-2015/" aria-labelledby="t-ac-milan-2015" aria-describedby="d-ac-milan-2015">
               <figure class="replay-frame">
                 <img src="images/ac-milan-2015/cover.webp" alt="AC Milan 2015 app and web screens" width="2544" height="1090" loading="lazy" decoding="async" />
                 <span class="replay-badge" aria-hidden="true"><span class="replay-badge-mark"></span>Replay</span>
                 <span class="replay-minute" aria-hidden="true">44'</span>
               </figure>
               <div class="l3">
-                <p class="l3-strap"><span>2015</span><span>Club</span></p>
-                <h3 class="l3-name">AC Milan 2015</h3>
-                <p class="l3-desc">First digital overhaul for AC Milan: designing the club&#x27;s first official app and web platform from scratch, setting the foundation for their digital presence.</p>
-                <ul class="l3-tags" aria-label="Disciplines"><li>Creative Direction</li><li>UI Design</li><li>Web</li><li>App</li></ul>
+                <div class="l3-head"><h3 class="l3-name" id="t-ac-milan-2015">AC Milan 2015</h3><p class="l3-strap"><span>2015</span><span>Club</span></p></div>
+                <div class="l3-body">
+                  <p class="l3-desc" id="d-ac-milan-2015">First digital overhaul for AC Milan: designing the club&#x27;s first official app and web platform from scratch, setting the foundation for their digital presence.</p>
+                  <ul class="l3-tags" aria-label="Disciplines"><li>Creative Direction</li><li>UI Design</li><li>Web</li><li>App</li></ul>
+                </div>
                 <span class="l3-cta">Watch the full replay<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg></span>
               </div>
             </a>
@@ -313,44 +320,39 @@
         <div class="events-bar" aria-hidden="true">
           <span class="events-fill"></span>
           <span class="events-mark" style="--at: 0"></span>
-          <span class="events-mark" style="--at: 0.077"></span>
-          <span class="events-mark" style="--at: 0.154"></span>
-          <span class="events-mark" style="--at: 0.308"></span>
-          <span class="events-mark" style="--at: 0.538"></span>
+          <span class="events-mark" style="--at: 0.2"></span>
+          <span class="events-mark" style="--at: 0.4"></span>
+          <span class="events-mark" style="--at: 0.6"></span>
+          <span class="events-mark" style="--at: 0.8"></span>
           <span class="events-now" style="--at: 1">Now</span>
         </div>
         <ol class="events">
           <li class="event">
-            <p class="event-type"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 8l3.5 2.5-1.3 4h-4.4l-1.3-4z" /></svg>Kick-off</p>
-            <p class="event-year">2013</p>
             <h3 class="event-role">Graphic Designer</h3>
+            <div class="event-head"><p class="event-year">2013</p><p class="event-type"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 8l3.5 2.5-1.3 4h-4.4l-1.3-4z" /></svg>Kick-off</p></div>
             <p class="event-club">CB'a, Paris</p>
             <p class="event-desc">Graduate internship in the Visual Identity department, supporting the team on day-to-day design work for international institutional clients.</p>
           </li>
           <li class="event">
-            <p class="event-type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-4 9 4-9 4z" /><path d="M7 11v4c0 1.5 2.2 3 5 3s5-1.5 5-3v-4" /></svg>Graduated</p>
-            <p class="event-year">2014</p>
             <h3 class="event-role">Art Direction &amp; Multimedia Design</h3>
+            <div class="event-head"><p class="event-year">2014</p><p class="event-type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-4 9 4-9 4z" /><path d="M7 11v4c0 1.5 2.2 3 5 3s5-1.5 5-3v-4" /></svg>Graduated</p></div>
             <p class="event-club">ECV Paris</p>
           </li>
           <li class="event">
-            <p class="event-type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z" /><path d="M8 15c2-3 3 1 5-2s2 1 3 0" /></svg>Signed</p>
-            <p class="event-year">2015</p>
             <h3 class="event-role">Art Director</h3>
+            <div class="event-head"><p class="event-year">2015</p><p class="event-type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z" /><path d="M8 15c2-3 3 1 5-2s2 1 3 0" /></svg>Signed</p></div>
             <p class="event-club">NetcoSports, Paris</p>
             <p class="event-desc">Junior design role focused on mobile app design for global sports organizations. Led the full creative production of the official UEFA Euro 2016 app.</p>
           </li>
           <li class="event">
-            <p class="event-type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V5M4 9l4-4 4 4" /><path d="M16 4v15M12 15l4 4 4-4" /></svg>Promoted</p>
-            <p class="event-year">2017</p>
             <h3 class="event-role">Creative Director</h3>
+            <div class="event-head"><p class="event-year">2017</p><p class="event-type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V5M4 9l4-4 4 4" /><path d="M16 4v15M12 15l4 4 4-4" /></svg>Promoted</p></div>
             <p class="event-club">NetcoSports, Paris</p>
             <p class="event-desc">Managed the creative team across mobile apps and websites for international sports clients. Key projects include the digital overhaul of AC Milan and the RMC Sport rebrand.</p>
           </li>
           <li class="event">
-            <p class="event-type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l-4 3 2 4 2-1v10h8V10l2 1 2-4-4-3c-.5 1.5-2 2.5-4 2.5S8.5 5.5 8 4z" /></svg>New kit</p>
-            <p class="event-year">2020</p>
             <h3 class="event-role">Creative Director</h3>
+            <div class="event-head"><p class="event-year">2020</p><p class="event-type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l-4 3 2 4 2-1v10h8V10l2 1 2-4-4-3c-.5 1.5-2 2.5-4 2.5S8.5 5.5 8 4z" /></svg>New kit</p></div>
             <p class="event-club">Origins Digital, Paris &amp; Biarritz</p>
             <p class="event-desc">Leading the creative team on web products and custom digital platforms. Shipped the redesign of beIN Sports News digital platforms and a second AC Milan digital transformation.</p>
           </li>
@@ -359,10 +361,6 @@
 
       <!-- FT Full time: contact -->
       <section class="full-time" id="contact" data-chapter="contact" aria-labelledby="contact-title">
-        <div class="ft-board" aria-hidden="true">
-          <span class="ft-label">Full time</span>
-          <span class="ft-clock">90:00</span>
-        </div>
         <h2 class="ft-title" id="contact-title">Let's build <em>something</em> great.</h2>
         <p class="ft-sub">Currently available for senior UI design roles. Open to full-time and select freelance projects.</p>
         <div class="ft-actions">
@@ -379,6 +377,11 @@
     <!-- Ticker -->
     <aside class="ticker" aria-label="Expertise" data-intro="ticker">
       <span class="ticker-label">Expertise</span>
+      <button class="ticker-toggle" type="button" aria-pressed="false">
+        <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10" /></svg>
+        <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z" /></svg>
+        <span class="sr-only">Pause ticker</span>
+      </button>
       <div class="ticker-window">
         <div class="ticker-track">
           <ul><li>Sport &amp; Medias for 10+ years</li><li>Broadcast-First UI</li><li>Stadium-to-Screen Products</li><li>Design Systems at Scale</li><li>Creative Direction</li><li>Global Brand Identity</li></ul>

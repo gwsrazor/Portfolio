@@ -45,6 +45,20 @@
   document.addEventListener("click", (e) => {
     if (!bug.contains(e.target)) setMenu(false);
   });
+  $(".bug-nav").addEventListener("focusout", (e) => {
+    const next = e.relatedTarget;
+    if (bug.classList.contains("is-open") && (!next || !$(".bug-nav").contains(next)) && next !== menuBtn) setMenu(false);
+  });
+
+  /* ── Ticker pause control ──────────────────── */
+  const ticker = $(".ticker");
+  const tickerBtn = $(".ticker-toggle");
+  tickerBtn.addEventListener("click", () => {
+    const paused = !ticker.classList.contains("is-paused");
+    ticker.classList.toggle("is-paused", paused);
+    tickerBtn.setAttribute("aria-pressed", String(paused));
+    $(".sr-only", tickerBtn).textContent = paused ? "Play ticker" : "Pause ticker";
+  });
 
   // In-page links: scroll, then hand focus to the target for keyboard users.
   $$('a[href^="#"]').forEach((a) => {
@@ -72,9 +86,26 @@
   const clock = $("[data-clock]");
   const sections = ["top", "work", "about", "experience", "contact"].map((id) => document.getElementById(id));
   const names = { top: "Pre-match", work: "First half", about: "Half-time", experience: "Second half", contact: "Full time" };
+  const replays = $$(".replay[data-minute]");
   let tops = [];
+  let firstHalf = []; // [y, minute] anchors: each replay reads its own minute when its frame is centred
+  const pageY = (el) => el.getBoundingClientRect().top + window.scrollY;
   const measure = () => {
-    tops = sections.map((s) => s.getBoundingClientRect().top + window.scrollY);
+    tops = sections.map(pageY);
+    firstHalf = [[tops[1], 0]];
+    replays.forEach((r) => {
+      const f = $(".replay-frame", r) || r;
+      firstHalf.push([pageY(f) + f.offsetHeight / 2, Number(r.dataset.minute)]);
+    });
+    firstHalf.push([tops[2], 45]);
+  };
+  const lerpAnchors = (y, pts) => {
+    for (let i = 1; i < pts.length; i++) {
+      const [y0, m0] = pts[i - 1];
+      const [y1, m1] = pts[i];
+      if (y <= y1) return m0 + ((m1 - m0) * (y - y0)) / Math.max(1, y1 - y0);
+    }
+    return pts[pts.length - 1][1];
   };
   const fmt = (min) => {
     const total = Math.max(0, Math.round(min * 60));
@@ -89,7 +120,7 @@
     const [, work, about, exp, contact] = tops;
     let text;
     if (mid < work) text = "00:00";
-    else if (mid < about) text = fmt((45 * (mid - work)) / (about - work));
+    else if (mid < about) text = fmt(lerpAnchors(mid, firstHalf));
     else if (mid < exp) text = "HT";
     else if (mid < contact) text = fmt(45 + (45 * (mid - exp)) / (contact - exp));
     else text = "FT";
@@ -107,7 +138,7 @@
     const id = sections[idx].id;
     if (id !== lastChapter) {
       navLinks.forEach((l) => {
-        if (l.dataset.nav === id) l.setAttribute("aria-current", "true");
+        if (l.dataset.nav === id) l.setAttribute("aria-current", "location");
         else l.removeAttribute("aria-current");
       });
       current.textContent = names[id];
@@ -127,6 +158,12 @@
     tick();
     if (hasGsap) ScrollTrigger.refresh();
   });
+  if (hasGsap) {
+    ScrollTrigger.addEventListener("refresh", () => {
+      measure();
+      tick();
+    });
+  }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 
   /* ── Motion (skipped for reduced motion) ───── */
@@ -148,7 +185,6 @@
     .fromTo(".headline .w > span", { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.085 }, 0.6)
     .fromTo(".prematch-desc", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9 }, 1.05)
     .fromTo(".bug", { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, 0.9)
-    .fromTo(".cta-top", { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, 1.0)
     .fromTo(".l3-hero > *", wipe, { ...wiped, duration: 0.75, ease: "power3.inOut", stagger: 0.12 }, 1.25)
     .fromTo(".ticker", { yPercent: 100 }, { yPercent: 0, duration: 0.7 }, 1.5)
     .fromTo(".kickoff", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 1.8);
