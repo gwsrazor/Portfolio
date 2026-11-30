@@ -113,13 +113,14 @@
     const s = total % 60;
     return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
   };
+  let heroProgress = 1; // pre-match build progress; stays 1 when motion is off
   let lastChapter = "";
   let lastText = "";
   const tick = () => {
     const mid = window.scrollY + window.innerHeight * 0.5;
     const [, work, about, exp, contact] = tops;
     let text;
-    if (mid < work) text = "00:00";
+    if (mid < work) text = heroProgress < 1 ? "-" + fmt(5 * (1 - heroProgress)) : "00:00";
     else if (mid < about) text = fmt(lerpAnchors(mid, firstHalf));
     else if (mid < exp) text = "HT";
     else if (mid < contact) text = fmt(45 + (45 * (mid - exp)) / (contact - exp));
@@ -168,40 +169,73 @@
 
   /* ── Motion (skipped for reduced motion) ───── */
   if (!hasGsap || reduce.matches) return;
+  doc.classList.add("is-build");
 
-  const wipe = { clipPath: "inset(0% 100% 0% 0%)" };
-  const wiped = { clipPath: "inset(0% 0% 0% 0%)" };
-
-  // Going to air: floodlights strike, the pitch draws in, the graphics package lands.
-  const lines = $$(".pitch .lines > *");
-  const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-  gsap.set(".pitch-wrap", { xPercent: -50, transformPerspective: 1600, rotationX: 58, transformOrigin: "50% 0%" });
-  tl.fromTo(".flood-l", { opacity: 0 }, { keyframes: { opacity: [0, 0.8, 0.2, 1] }, duration: 0.55, ease: "none" }, 0.1)
-    .fromTo(".flood-r", { opacity: 0 }, { keyframes: { opacity: [0, 0.6, 0.1, 1] }, duration: 0.55, ease: "none" }, 0.3)
-    .fromTo(".haze", { opacity: 0 }, { opacity: 1, duration: 1.6, ease: "power2.out" }, 0.45)
-    .fromTo(lines, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.5, ease: "power2.inOut", stagger: 0.045 }, 0.4)
-    .fromTo(".pitch .spots circle", { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.1 }, 1.3)
-    .fromTo(".pitch-wrap", { rotationX: 70, y: 80 }, { rotationX: 58, y: 0, duration: 2.4 }, 0.2)
-    .fromTo(".headline .w > span", { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.085 }, 0.6)
-    .fromTo(".prematch-desc", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9 }, 1.05)
-    .fromTo(".bug", { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, 0.9)
-    .fromTo(".l3-hero > *", wipe, { ...wiped, duration: 0.75, ease: "power3.inOut", stagger: 0.12 }, 1.25)
-    .fromTo(".ticker", { yPercent: 100 }, { yPercent: 0, duration: 0.7 }, 1.5)
-    .fromTo(".kickoff", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 1.8);
-
-  // Leaving the pre-match: the camera lifts off the pitch, lights dim.
-  gsap
-    .timeline({ scrollTrigger: { trigger: ".prematch", start: "top top", end: "bottom top", scrub: 0.6 } })
-    .to(".pitch-wrap", { rotationX: 44, y: -120, ease: "none" }, 0)
-    .to(".flood, .haze", { opacity: 0.35, ease: "none" }, 0);
-
-  // Each replay rolls its lower third in when it comes on screen.
+  // Design-tool selection frames: decorative scaffolding that fades as each piece renders.
+  const addWire = (el, label) => {
+    const w = document.createElement("span");
+    w.className = "wire";
+    w.setAttribute("aria-hidden", "true");
+    const tag = document.createElement("span");
+    tag.className = "wire-tag";
+    tag.textContent = label;
+    w.appendChild(tag);
+    for (let i = 0; i < 4; i++) w.appendChild(document.createElement("i"));
+    el.appendChild(w);
+  };
+  addWire($(".headline"), "H1 · Syne Bold");
+  addWire($(".prematch-desc"), "Intro · Manrope");
+  addWire($(".l3-hero"), "Lower third · Name");
   $$(".replay").forEach((r) => {
-    gsap.fromTo(
-      $$(".l3 > *", r),
-      wipe,
-      { ...wiped, duration: 0.7, ease: "power3.inOut", stagger: 0.09, scrollTrigger: { trigger: r, start: "top 70%", once: true } }
-    );
+    addWire($(".replay-frame", r), "Replay · " + $(".l3-name", r).textContent);
+    addWire($(".l3", r), "Lower third");
+  });
+
+  /* Load: the graphics rig powers up, still in rehearsal. */
+  const lines = $$(".pitch .lines > *");
+  gsap.set(".pitch-wrap", { xPercent: -50, transformPerspective: 1600, transformOrigin: "50% 0%" });
+  gsap
+    .timeline({ defaults: { ease: "expo.out" } })
+    .fromTo(".bug", { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, 0.1)
+    .fromTo(".headline .w > span", { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.085 }, 0.2)
+    .fromTo(".prematch .wire", { clipPath: "inset(-3rem 100% -1rem -1rem)" }, { clipPath: "inset(-3rem -1rem -1rem -1rem)", duration: 0.9, ease: "power3.inOut", stagger: 0.12 }, 0.5)
+    .fromTo(".ticker", { yPercent: 100 }, { yPercent: 0, duration: 0.7 }, 0.9);
+
+  /* Pre-match: scroll builds the broadcast, from plan view to on air. */
+  bug.classList.add("is-draft");
+  gsap
+    .timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        trigger: ".prematch",
+        start: "top top",
+        end: () => "+=" + Math.round(window.innerHeight * 1.2),
+        pin: true,
+        scrub: 0.6,
+        onUpdate: (self) => {
+          heroProgress = self.progress;
+          bug.classList.toggle("is-draft", self.progress < 0.78);
+          tick();
+        },
+      },
+    })
+    .fromTo(".pitch-wrap", { rotationX: 18 }, { rotationX: 58, duration: 0.55, ease: "power1.inOut" }, 0)
+    .fromTo(lines, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, stagger: 0.012 }, 0)
+    .fromTo(".headline", { "--r": 0 }, { "--r": 1, duration: 0.22 }, 0.06)
+    .fromTo(".prematch-desc", { "--r": 0 }, { "--r": 1, duration: 0.2 }, 0.22)
+    .fromTo(".l3-hero", { "--r": 0 }, { "--r": 1, duration: 0.2 }, 0.38)
+    .fromTo(".pitch .spots circle", { opacity: 0 }, { opacity: 1, duration: 0.05, stagger: 0.02 }, 0.5)
+    .fromTo(".flood-l", { opacity: 0 }, { keyframes: { opacity: [0, 0.8, 0.2, 1] }, duration: 0.1 }, 0.58)
+    .fromTo(".flood-r", { opacity: 0 }, { keyframes: { opacity: [0, 0.6, 0.1, 1] }, duration: 0.1 }, 0.63)
+    .fromTo(".haze", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.62)
+    .to({}, { duration: 0.22 }); // hold the finished shot before the page moves on
+
+  /* First half: every replay builds from a placeholder frame as it scrolls in. */
+  $$(".replay").forEach((r) => {
+    gsap
+      .timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: r, start: "top 88%", end: "top 22%", scrub: 0.5 } })
+      .fromTo($(".replay-frame", r), { "--r": 0 }, { "--r": 1, duration: 0.6, ease: "power1.inOut" }, 0)
+      .fromTo($(".l3", r), { "--r": 0 }, { "--r": 1, duration: 0.55 }, 0.4);
   });
 
   // Second half: the events bar fills with the clock.
