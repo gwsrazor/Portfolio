@@ -261,7 +261,9 @@
 
   const fetchReplay = async (href) => {
     const url = new URL(href, location.href);
-    const res = await fetch(url.href, { credentials: "same-origin" });
+    let res = await fetch(url.href, { credentials: "same-origin" });
+    // Hosts without directory indexes: ask for the file itself
+    if (!res.ok && url.pathname.endsWith("/")) res = await fetch(url.href + "index.html", { credentials: "same-origin" });
     if (!res.ok) throw new Error("replay " + res.status);
     const parsed = new DOMParser().parseFromString(await res.text(), "text/html");
     const article = parsed.querySelector("article.mr");
