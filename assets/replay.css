@@ -972,7 +972,6 @@
   position: absolute;
   inset: -20% -40%;
   background: var(--vermillion);
-  transform: skewX(-14deg) translateX(-120%);
 }
 .mr-sting i:first-child {
   background: var(--bg-elevated);
@@ -994,6 +993,10 @@
   height: 0.32em;
   background: var(--bg);
   transform: rotate(45deg);
+}
+/* Still loading: the diamond blinks like a recording light */
+.mr-sting.is-waiting b span {
+  animation: pulse 0.9s var(--ease-in-out) infinite;
 }
 html.has-replay,
 html.has-replay body {

@@ -222,10 +222,8 @@
     layer.setAttribute("data-lenis-prevent", "");
     layer.innerHTML = '<div class="mr-scroll"><div class="mr-content"></div></div>';
     loading = document.createElement("p");
-    loading.className = "mr-loading";
+    loading.className = "sr-only";
     loading.setAttribute("role", "status");
-    loading.hidden = true;
-    loading.innerHTML = '<span class="bug-dot" aria-hidden="true"></span><span></span>';
     scrollBox = $(".mr-scroll", layer);
     contentBox = $(".mr-content", layer);
     sting = document.createElement("div");
@@ -233,29 +231,41 @@
     sting.setAttribute("aria-hidden", "true");
     sting.innerHTML = "<i></i><i></i><b><span></span>Replay</b>";
     document.body.append(layer, sting, loading);
+    if (animateCuts()) gsap.set($$("i", sting), { skewX: -14, x: 0, xPercent: -130 });
   };
 
-  // Stinger: vermillion then graphite sweep across; swap() runs while the screen is covered
-  const cut = (label, swap) => {
-    if (!animateCuts()) return Promise.resolve(swap());
-    $("b", sting).lastChild.textContent = label;
+  /* Stinger: graphite then vermillion sweep across and hold the screen while the replay loads.
+     load: a promise to wait on while covered (the fetch, started on click); swap(data) runs under cover. */
+  const cut = (label, swap, load = Promise.resolve()) => {
+    if (!animateCuts()) return load.then((d) => swap(d));
+    const word = $("b", sting);
+    word.lastChild.textContent = label;
     const [dark, red] = $$("i", sting);
-    return new Promise((resolve) => {
-      gsap
-        .timeline({
-          onComplete: () => {
-            gsap.set(sting, { visibility: "hidden" });
-            resolve();
-          },
-        })
-        .set(sting, { visibility: "visible" })
-        .fromTo(dark, { xPercent: -130 }, { xPercent: 0, duration: 0.42, ease: "power3.in" }, 0)
-        .fromTo(red, { xPercent: -130 }, { xPercent: 0, duration: 0.42, ease: "power3.in" }, 0.06)
-        .fromTo($("b", sting), { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out" }, 0.3)
-        .add(() => swap(), 0.5)
-        .to($("b", sting), { opacity: 0, x: 40, duration: 0.2, ease: "power2.in" }, 0.75)
-        .to(red, { xPercent: 130, duration: 0.45, ease: "power3.out" }, 0.8)
-        .to(dark, { xPercent: 130, duration: 0.45, ease: "power3.out" }, 0.9);
+    gsap.killTweensOf([dark, red, word]);
+    gsap.set(word, { opacity: 0, x: -40 });
+    const cover = gsap
+      .timeline()
+      .set(sting, { visibility: "visible" })
+      .fromTo(dark, { xPercent: -130 }, { xPercent: 0, duration: 0.5, ease: "power3.inOut" }, 0)
+      .fromTo(red, { xPercent: -130 }, { xPercent: 0, duration: 0.5, ease: "power3.inOut" }, 0.08)
+      .to(word, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 0.42);
+    const covered = new Promise((r) => cover.eventCallback("onComplete", r));
+    return Promise.all([load, covered]).then(([data]) => {
+      sting.classList.remove("is-waiting");
+      swap(data);
+      return new Promise((resolve) =>
+        gsap
+          .timeline({
+            delay: 0.15,
+            onComplete: () => {
+              gsap.set(sting, { visibility: "hidden" });
+              resolve();
+            },
+          })
+          .to(word, { opacity: 0, x: 40, duration: 0.25, ease: "power2.in" }, 0)
+          .to(red, { xPercent: 130, duration: 0.55, ease: "power3.inOut" }, 0.15)
+          .to(dark, { xPercent: 130, duration: 0.55, ease: "power3.inOut" }, 0.25)
+      );
     });
   };
 
@@ -281,12 +291,12 @@
   // Slow network: say so after a beat, in the bug's place
   const withLoading = (promise) => {
     const t = setTimeout(() => {
-      $("span + span", loading).textContent = "Loading replay";
-      loading.hidden = false;
-    }, 250);
+      loading.textContent = "Loading replay";
+      if (sting) sting.classList.add("is-waiting");
+    }, 400);
     const done = () => {
       clearTimeout(t);
-      loading.hidden = true;
+      loading.textContent = "";
     };
     return promise.then((v) => (done(), v), (e) => { done(); throw e; });
   };
@@ -321,8 +331,7 @@
     busy = true;
     try {
       if (!layer) buildLayer();
-      const data = await withLoading(fetchReplay(href));
-      await cut("Replay", () => {
+      await cut("Replay", (data) => {
         layer.hidden = false;
         doc.classList.add("has-replay");
         behind().forEach((el) => (el.inert = true));
@@ -330,7 +339,7 @@
         setMenu(false);
         mountReplay(data);
         if (push) history.pushState({ replay: data.url }, "", data.url);
-      });
+      }, withLoading(fetchReplay(href)));
     } catch (err) {
       location.href = href; // the project page itself
     } finally {
@@ -342,11 +351,10 @@
     if (busy) return;
     busy = true;
     try {
-      const data = await withLoading(fetchReplay(href));
-      await cut("Next fixture", () => {
+      await cut("Next fixture", (data) => {
         mountReplay(data);
         history.replaceState({ replay: data.url }, "", data.url);
-      });
+      }, withLoading(fetchReplay(href)));
     } catch (err) {
       location.href = href;
     } finally {
