@@ -427,7 +427,10 @@
   });
 
   /* ── Motion (skipped for reduced motion) ───── */
-  if (!hasGsap || reduce.matches) return;
+  if (!hasGsap || reduce.matches) {
+    doc.classList.add("is-ready");
+    return;
+  }
   doc.classList.add("is-build");
 
   // Design-tool selection frames: decorative scaffolding that fades as each piece renders.
@@ -452,7 +455,8 @@
 
   /* Load: the graphics rig powers up, still in rehearsal. */
   const lines = $$(".pitch .lines > *");
-  gsap.set(".pitch-wrap", { xPercent: -50, transformPerspective: 1600, transformOrigin: "50% 0%" });
+  gsap.set(".pitch-wrap", { xPercent: -50, yPercent: -50, transformPerspective: 2600, transformOrigin: "50% 50%" });
+  doc.classList.add("is-ready");
   gsap
     .timeline({ defaults: { ease: "expo.out" } })
     .fromTo(".bug", { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, 0.1)

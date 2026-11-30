@@ -478,14 +478,19 @@ body::before {
 }
 .pitch-wrap {
   position: absolute;
-  left: 58%;
-  top: 34vh;
-  top: 34svh;
-  width: clamp(760px, 88vw, 1500px);
-  transform: translateX(-50%) perspective(1600px) rotateX(58deg);
-  transform-origin: 50% 0%;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 30%);
+  left: 60%;
+  top: 60vh;
+  top: 60svh;
+  /* Broadcast camera: the whole pitch in frame, perspective scaled to its width so it doesn't warp */
+  width: clamp(640px, 66vw, 1180px);
+  transform: translate(-50%, -50%) perspective(2600px) rotateX(58deg);
+  transform-origin: 50% 50%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 35%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 35%);
+}
+/* Held back until the script has placed it, so it never flashes flat or half drawn */
+.js:not(.is-ready) .pitch-wrap {
+  opacity: 0;
 }
 .pitch {
   width: 100%;
@@ -571,8 +576,8 @@ body::before {
 @media (max-width: 640px) {
   .pitch-wrap {
     left: 50%;
-    top: 44svh;
-    width: 165vw;
+    top: 58svh;
+    width: 150vw;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 70%, transparent 100%);
     mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 70%, transparent 100%);
   }
