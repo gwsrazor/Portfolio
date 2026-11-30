@@ -1407,3 +1407,51 @@ body::before {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* ── Drag and drop: components carried onto the canvas ── */
+.is-build .replay {
+  position: relative;
+}
+.drag-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
+  transform-origin: 4px 3px;
+  will-change: transform;
+}
+.drag-cursor svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: -3px 0 0 -4px;
+  fill: var(--cream);
+  stroke: var(--bg);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.6));
+}
+.drag-cursor-tag {
+  margin: 0.95rem 0 0 -0.2rem;
+  padding: 0.25rem 0.5rem;
+  background: var(--vermillion);
+  color: var(--bg);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+/* Lifted while dragged: deeper shadow, selection frame turns solid */
+.is-build .replay-frame,
+.is-build .l3 {
+  box-shadow: 0 calc(var(--lift, 0) * 28px) calc(var(--lift, 0) * 56px) calc(var(--lift, 0) * -12px) rgb(0 0 0 / calc(var(--lift, 0) * 0.85));
+}
+.is-build .prematch-desc .wire,
+.is-build .l3 .wire,
+.is-build .replay-frame .wire {
+  border-color: color-mix(in srgb, var(--cream) calc(var(--lift, 0) * 100%), rgb(232 220 200 / 0.45));
+}

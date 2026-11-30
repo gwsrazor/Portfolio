@@ -230,41 +230,146 @@
     .fromTo(".prematch .wire", { clipPath: "inset(-3rem 100% -1rem -1rem)" }, { clipPath: "inset(-3rem -1rem -1rem -1rem)", duration: 0.9, ease: "power3.inOut", stagger: 0.12 }, 0.5)
     .fromTo(".ticker", { yPercent: 100 }, { yPercent: 0, duration: 0.7 }, 0.9);
 
-  /* Pre-match: scroll builds the broadcast, from plan view to on air. */
+  /* Drag-and-drop: a design cursor carries each component onto the canvas and drops it in place.
+     Positions come from layout offsets (transform-free), so they survive pinning and refreshes. */
+  const vw = (n) => (window.innerWidth * n) / 100;
+  const vh = (n) => (window.innerHeight * n) / 100;
+  const offsetIn = (el, box) => {
+    let x = 0;
+    let y = 0;
+    let n = el;
+    while (n && n !== box) {
+      x += n.offsetLeft;
+      y += n.offsetTop;
+      n = n.offsetParent;
+    }
+    return { x, y };
+  };
+  const makeCursor = (box) => {
+    const c = document.createElement("span");
+    c.className = "drag-cursor";
+    c.setAttribute("aria-hidden", "true");
+    c.innerHTML =
+      '<svg viewBox="0 0 24 24"><path d="M4 2.5l15.5 9.2-6.9 1.6-3.4 6.6z" /></svg><span class="drag-cursor-tag">Nico</span>';
+    box.appendChild(c);
+    return c;
+  };
+  // Adds one pick-up, drag and drop to a timeline. from() returns the loose position in px.
+  const drag = (tl, { el, box, cursor, from, grip = { x: 20, y: 16 }, at, move = 0.05, dur = 0.16 }) => {
+    const pick = () => {
+      const o = offsetIn(el, box);
+      const f = from();
+      return { x: o.x + f.x + grip.x, y: o.y + f.y + grip.y };
+    };
+    const drop = () => {
+      const o = offsetIn(el, box);
+      return { x: o.x + grip.x, y: o.y + grip.y };
+    };
+    tl.fromTo(
+      el,
+      { x: () => from().x, y: () => from().y, rotation: () => from().r, "--lift": 1 },
+      { x: 0, y: 0, rotation: 0, duration: dur, ease: "power3.inOut" },
+      at + move
+    )
+      .to(el, { "--lift": 0, duration: 0.03 }, at + move + dur)
+      .to(cursor, { x: () => pick().x, y: () => pick().y, duration: move, ease: "power1.inOut" }, at)
+      .to(cursor, { scale: 0.82, duration: 0.012 }, at + move - 0.012)
+      .to(cursor, { x: () => drop().x, y: () => drop().y, duration: dur, ease: "power3.inOut" }, at + move)
+      .to(cursor, { scale: 1, duration: 0.02 }, at + move + dur);
+  };
+
+  /* Pre-match: scroll builds the broadcast. The pitch rises from plan view while components get placed. */
   bug.classList.add("is-draft");
-  gsap
-    .timeline({
-      defaults: { ease: "none" },
-      scrollTrigger: {
-        trigger: ".prematch",
-        start: "top top",
-        end: () => "+=" + Math.round(window.innerHeight * 1.2),
-        pin: true,
-        scrub: 0.6,
-        onUpdate: (self) => {
-          heroProgress = self.progress;
-          bug.classList.toggle("is-draft", self.progress < 0.78);
-          tick();
-        },
+  const heroBox = $(".prematch-inner");
+  const heroCursor = makeCursor(heroBox);
+  const headline = $(".headline");
+  const heroTl = gsap.timeline({
+    defaults: { ease: "none" },
+    scrollTrigger: {
+      trigger: ".prematch",
+      start: "top top",
+      end: () => "+=" + Math.round(window.innerHeight * 1.6),
+      pin: true,
+      scrub: 0.6,
+      invalidateOnRefresh: true,
+      onUpdate: (self) => {
+        heroProgress = self.progress;
+        bug.classList.toggle("is-draft", self.progress < 0.7);
+        tick();
       },
-    })
+    },
+  });
+  heroTl
+    // the cursor starts parked on the headline's selection frame
+    .fromTo(
+      heroCursor,
+      { x: () => offsetIn(headline, heroBox).x + 24, y: () => offsetIn(headline, heroBox).y + 18, opacity: 1 },
+      { x: () => offsetIn(headline, heroBox).x + 24, y: () => offsetIn(headline, heroBox).y + 18, duration: 0.001 },
+      0
+    )
     .fromTo(".pitch-wrap", { rotationX: 18 }, { rotationX: 58, duration: 0.55, ease: "power1.inOut" }, 0)
     .fromTo(lines, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, stagger: 0.012 }, 0)
-    .fromTo(".headline", { "--r": 0 }, { "--r": 1, duration: 0.22 }, 0.06)
-    .fromTo(".prematch-desc", { "--r": 0 }, { "--r": 1, duration: 0.2 }, 0.22)
-    .fromTo(".l3-hero", { "--r": 0 }, { "--r": 1, duration: 0.2 }, 0.38)
-    .fromTo(".pitch .spots circle", { opacity: 0 }, { opacity: 1, duration: 0.05, stagger: 0.02 }, 0.5)
-    .fromTo(".flood-l", { opacity: 0 }, { keyframes: { opacity: [0, 0.8, 0.2, 1] }, duration: 0.1 }, 0.58)
-    .fromTo(".flood-r", { opacity: 0 }, { keyframes: { opacity: [0, 0.6, 0.1, 1] }, duration: 0.1 }, 0.63)
-    .fromTo(".haze", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.62)
-    .to({}, { duration: 0.22 }); // hold the finished shot before the page moves on
+    .fromTo(headline, { "--r": 0 }, { "--r": 1, duration: 0.16 }, 0.03);
+  drag(heroTl, {
+    el: $(".prematch-desc"),
+    box: heroBox,
+    cursor: heroCursor,
+    from: () => ({ x: Math.min(vw(46), 640), y: -vh(4), r: 4 }),
+    at: 0.1,
+    move: 0.06,
+    dur: 0.16,
+  });
+  heroTl.fromTo(".prematch-desc", { "--r": 0 }, { "--r": 1, duration: 0.12 }, 0.3);
+  drag(heroTl, {
+    el: $(".l3-hero"),
+    box: heroBox,
+    cursor: heroCursor,
+    from: () => ({ x: Math.min(vw(50), 760), y: vh(2), r: -3 }),
+    at: 0.33,
+    move: 0.06,
+    dur: 0.16,
+  });
+  heroTl
+    .fromTo(".l3-hero", { "--r": 0 }, { "--r": 1, duration: 0.12 }, 0.52)
+    .to(heroCursor, { x: "+=" + 140, y: "+=" + 60, opacity: 0, duration: 0.08, ease: "power1.in" }, 0.6)
+    .fromTo(".pitch .spots circle", { opacity: 0 }, { opacity: 1, duration: 0.05, stagger: 0.02 }, 0.56)
+    .fromTo(".flood-l", { opacity: 0 }, { keyframes: { opacity: [0, 0.8, 0.2, 1] }, duration: 0.08 }, 0.62)
+    .fromTo(".flood-r", { opacity: 0 }, { keyframes: { opacity: [0, 0.6, 0.1, 1] }, duration: 0.08 }, 0.66)
+    .fromTo(".haze", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 0.66)
+    .to({}, { duration: 0.24 }); // hold the finished shot before the page moves on
 
-  /* First half: every replay builds from a placeholder frame as it scrolls in. */
-  $$(".replay").forEach((r) => {
-    gsap
-      .timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: r, start: "top 88%", end: "top 22%", scrub: 0.5 } })
-      .fromTo($(".replay-frame", r), { "--r": 0 }, { "--r": 1, duration: 0.6, ease: "power1.inOut" }, 0)
-      .fromTo($(".l3", r), { "--r": 0 }, { "--r": 1, duration: 0.55 }, 0.4);
+  /* First half: each replay is dragged onto the canvas, renders, then gets its lower third. */
+  $$(".replay").forEach((r, i) => {
+    const side = i % 2 ? -1 : 1;
+    const frame = $(".replay-frame", r);
+    const l3 = $(".l3", r);
+    const cursor = makeCursor(r);
+    const tl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: { trigger: r, start: "top 95%", end: "top 18%", scrub: 0.5, invalidateOnRefresh: true },
+    });
+    tl.fromTo(cursor, { opacity: 0 }, { opacity: 1, duration: 0.04 }, 0);
+    drag(tl, {
+      el: frame,
+      box: r,
+      cursor,
+      from: () => ({ x: side * Math.min(vw(30), 420), y: vh(12), r: side * 3 }),
+      grip: { x: 28, y: 22 },
+      at: 0,
+      move: 0.02,
+      dur: 0.36,
+    });
+    tl.fromTo(frame, { "--r": 0 }, { "--r": 1, duration: 0.3, ease: "power1.inOut" }, 0.32);
+    drag(tl, {
+      el: l3,
+      box: r,
+      cursor,
+      from: () => ({ x: -side * Math.min(vw(26), 360), y: vh(8), r: -side * 2 }),
+      at: 0.42,
+      move: 0.08,
+      dur: 0.26,
+    });
+    tl.fromTo(l3, { "--r": 0 }, { "--r": 1, duration: 0.2 }, 0.72).to(cursor, { opacity: 0, duration: 0.06 }, 0.86);
   });
 
   // Second half: the events bar fills with the clock.
