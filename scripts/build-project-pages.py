@@ -140,14 +140,16 @@ def build(slug):
     )
 
     chapters = [
-        ("brief", "Team talk", "Brief", minute_at(m0, m1, 0.12), f'<h2 class="mr-ch-title" id="{slug}-brief">{heading}</h2>\n              <p class="mr-ch-text">{brief}</p>'),
-        ("challenge", "First half", "Challenge", minute_at(m0, m1, 0.36), f'<h2 class="mr-ch-title mr-ch-title--sm" id="{slug}-challenge">The challenge</h2>\n              <p class="mr-ch-lead">{challenge}</p>'),
-        ("approach", "Second half", "Approach", minute_at(m0, m1, 0.6), f'<h2 class="mr-ch-title mr-ch-title--sm" id="{slug}-approach">The approach</h2>\n              <p class="mr-ch-lead">{approach}</p>'),
+        ("brief", "Team talk", "Brief", minute_at(m0, m1, 0.12), f'<p class="mr-ch-title">{heading}</p>\n              <p class="mr-ch-text">{brief}</p>'),
+        ("challenge", "First half", "Challenge", minute_at(m0, m1, 0.36), f'<p class="mr-ch-text mr-ch-text--lg">{challenge}</p>'),
+        ("approach", "Second half", "Approach", minute_at(m0, m1, 0.6), f'<p class="mr-ch-text mr-ch-text--lg">{approach}</p>'),
     ]
     ch_html = "\n".join(
         f"""            <section class="mr-ch" id="{cid}" aria-labelledby="{slug}-{cid}">
-              <p class="mr-ch-tag"><span class="mr-ch-min">{mm}'</span><span>{period}</span><span>{label}</span></p>
+              <h2 class="mr-ch-tag" id="{slug}-{cid}"><span class="mr-ch-min" aria-hidden="true">{mm}'</span><span>{period}</span><span class="mr-ch-sub"><span class="sr-only">: </span>{label}</span></h2>
+              <div class="mr-ch-body">
               {body}
+              </div>
             </section>"""
         for cid, period, label, mm, body in chapters
     )
@@ -166,8 +168,8 @@ def build(slug):
         nslug = ORDER[i + 1]
         nname, ncat = NAMES[nslug]
         next_html = f"""            <a class="mr-next" href="../project-{nslug}/" data-replay-next data-minute="{MINUTES[i + 1]}">
-              <span class="mr-next-label">Next fixture</span>
-              <span class="mr-next-min">{MINUTES[i + 1]}'</span>
+              <span class="mr-next-label">Coming up</span>
+              <span class="mr-next-min" aria-hidden="true">{MINUTES[i + 1]}'</span>
               <span class="mr-next-name">{nname}</span>
               <span class="mr-next-cat">{ncat}</span>
               <span class="mr-next-thumb" aria-hidden="true"><img src="../images/{nslug}/card.webp" alt="" loading="lazy" /></span>
@@ -176,7 +178,7 @@ def build(slug):
     else:
         next_html = f"""            <a class="mr-next mr-next--ht" href="../#about" data-replay-exit="about">
               <span class="mr-next-label">Whistle</span>
-              <span class="mr-next-min">HT</span>
+              <span class="mr-next-min" aria-hidden="true">HT</span>
               <span class="mr-next-name">Half-time</span>
               <span class="mr-next-cat">Back to the match</span>
               <span class="mr-next-go" aria-hidden="true">{ARROW_R}</span>
@@ -206,15 +208,14 @@ def build(slug):
             <div class="mr-shot">
               <figure class="replay-frame mr-frame">
                 <img src="{cover['src']}" alt="{cover_alt}" width="{cover.get('width', '2544')}" height="{cover.get('height', '1090')}" fetchpriority="high" />
-                <span class="replay-badge" aria-hidden="true"><span class="replay-badge-mark"></span>Replay</span>
                 <span class="replay-minute" aria-hidden="true">{m0}'</span>
               </figure>
               <div class="l3 mr-l3">
-                <div class="l3-head"><p class="l3-name">{name}</p><p class="l3-strap"><span>{year}</span><span>{category}</span></p></div>
+                <div class="l3-head"><p class="l3-name">{text(meta["Role"])}</p><p class="l3-strap"><span>{year}</span><span>{category}</span></p></div>
                 <p class="l3-desc">{subtitle}</p>
               </div>
             </div>
-            <div class="mr-sheet" aria-label="Team sheet">
+            <div class="mr-sheet" role="group" aria-label="Team sheet">
               <dl class="mr-facts">
 {facts}
               </dl>
@@ -236,8 +237,7 @@ def build(slug):
           <div class="mr-hl-pin">
             <div class="mr-hl-stage">
               <div class="mr-hl-head">
-                <p class="mr-ch-tag"><span class="mr-ch-min">{minute_at(m0, m1, 0.82)}'</span><span>Highlights</span><span>Gallery</span></p>
-                <h2 class="mr-ch-title mr-ch-title--sm" id="{slug}-hl">Every angle</h2>
+                <h2 class="mr-ch-tag" id="{slug}-hl"><span class="mr-ch-min" aria-hidden="true">{minute_at(m0, m1, 0.82)}'</span><span>Highlights</span><span class="mr-ch-sub"><span class="sr-only">: </span>Multi-cam, {n} angles</span></h2>
                 <p class="mr-hl-count" aria-hidden="true"><b>Cam 01</b><i> / {n:02d}</i></p>
               </div>
               <div class="acc">
@@ -254,7 +254,7 @@ def build(slug):
 
     body = f"""
   <body class="is-replay-page">
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#{slug}-title">Skip to content</a>
     <div class="grain" aria-hidden="true"></div>
     <main id="main">
       {article}

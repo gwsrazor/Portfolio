@@ -372,10 +372,10 @@ body::before {
   top: 0;
   left: 0;
   right: 0;
-  height: calc(var(--bug-h) + 3rem);
+  height: calc(var(--bug-h) + 5rem);
   z-index: 90;
   pointer-events: none;
-  background: linear-gradient(to bottom, rgb(10 10 10 / 0.92) 40%, rgb(10 10 10 / 0));
+  background: linear-gradient(to bottom, rgb(10 10 10 / 0.94) 55%, rgb(10 10 10 / 0));
 }
 [data-chapter] {
   scroll-margin-top: calc(var(--bug-h) + 2rem);

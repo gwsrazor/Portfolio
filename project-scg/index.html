@@ -89,7 +89,7 @@
     </script>
   </head>
   <body class="is-replay-page">
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#scg-title">Skip to content</a>
     <div class="grain" aria-hidden="true"></div>
     <main id="main">
       <article class="mr" data-replay="scg" data-minute="39" data-end="44" aria-labelledby="scg-title">
@@ -111,15 +111,14 @@
             <div class="mr-shot">
               <figure class="replay-frame mr-frame">
                 <img src="../images/scg/cover.webp" alt="Sydney Cricket Ground crest in white over green-tinted app screens" width="2544" height="1090" fetchpriority="high" />
-                <span class="replay-badge" aria-hidden="true"><span class="replay-badge-mark"></span>Replay</span>
                 <span class="replay-minute" aria-hidden="true">39'</span>
               </figure>
               <div class="l3 mr-l3">
-                <div class="l3-head"><p class="l3-name">Sydney Cricket Ground</p><p class="l3-strap"><span>2020</span><span>Sports Venue</span></p></div>
+                <div class="l3-head"><p class="l3-name">UI Designer</p><p class="l3-strap"><span>2020</span><span>Sports Venue</span></p></div>
                 <p class="l3-desc">Digital fan experience for one of Australia's most iconic venues: match-day companion app with live stats, wayfinding, and in-seat ordering.</p>
               </div>
             </div>
-            <div class="mr-sheet" aria-label="Team sheet">
+            <div class="mr-sheet" role="group" aria-label="Team sheet">
               <dl class="mr-facts">
               <div><dt>Client</dt><dd>Sydney Cricket Ground (SCG)</dd></div>
               <div><dt>Year</dt><dd>2020</dd></div>
@@ -138,19 +137,23 @@
 
         <div class="mr-chapters">
             <section class="mr-ch" id="brief" aria-labelledby="scg-brief">
-              <p class="mr-ch-tag"><span class="mr-ch-min">40'</span><span>Team talk</span><span>Brief</span></p>
-              <h2 class="mr-ch-title" id="scg-brief">Elevating the <span class="accent">match day experience</span> at an iconic venue.</h2>
+              <h2 class="mr-ch-tag" id="scg-brief"><span class="mr-ch-min" aria-hidden="true">40'</span><span>Team talk</span><span class="mr-ch-sub"><span class="sr-only">: </span>Brief</span></h2>
+              <div class="mr-ch-body">
+              <p class="mr-ch-title">Elevating the <span class="accent">match day experience</span> at an iconic venue.</p>
               <p class="mr-ch-text">The Sydney Cricket Ground is more than a stadium: it's a 170-year-old institution and one of the most beloved sporting venues in the Southern Hemisphere. But the in-stadium fan experience hadn't evolved with the times. Fans were still relying on static signage, long queues, and guesswork to navigate their match day.</p>
+              </div>
             </section>
             <section class="mr-ch" id="challenge" aria-labelledby="scg-challenge">
-              <p class="mr-ch-tag"><span class="mr-ch-min">41'</span><span>First half</span><span>Challenge</span></p>
-              <h2 class="mr-ch-title mr-ch-title--sm" id="scg-challenge">The challenge</h2>
-              <p class="mr-ch-lead"><strong>The vision:</strong> create a companion app that transformed the SCG experience from arrival to final whistle, combining live match data with practical venue features like interactive wayfinding, in-seat food and drink ordering, and real-time queue indicators for facilities and concessions.</p>
+              <h2 class="mr-ch-tag" id="scg-challenge"><span class="mr-ch-min" aria-hidden="true">41'</span><span>First half</span><span class="mr-ch-sub"><span class="sr-only">: </span>Challenge</span></h2>
+              <div class="mr-ch-body">
+              <p class="mr-ch-text mr-ch-text--lg"><strong>The vision:</strong> create a companion app that transformed the SCG experience from arrival to final whistle, combining live match data with practical venue features like interactive wayfinding, in-seat food and drink ordering, and real-time queue indicators for facilities and concessions.</p>
+              </div>
             </section>
             <section class="mr-ch" id="approach" aria-labelledby="scg-approach">
-              <p class="mr-ch-tag"><span class="mr-ch-min">42'</span><span>Second half</span><span>Approach</span></p>
-              <h2 class="mr-ch-title mr-ch-title--sm" id="scg-approach">The approach</h2>
-              <p class="mr-ch-lead">I designed the full UI across all key flows, working with the venue's operations team to understand the physical environment and fan pain points. The design balanced rich sports content: live stats, ball-by-ball commentary, and player profiles, alongside the utility features that make a day at the ground effortless.</p>
+              <h2 class="mr-ch-tag" id="scg-approach"><span class="mr-ch-min" aria-hidden="true">42'</span><span>Second half</span><span class="mr-ch-sub"><span class="sr-only">: </span>Approach</span></h2>
+              <div class="mr-ch-body">
+              <p class="mr-ch-text mr-ch-text--lg">I designed the full UI across all key flows, working with the venue's operations team to understand the physical environment and fan pain points. The design balanced rich sports content: live stats, ball-by-ball commentary, and player profiles, alongside the utility features that make a day at the ground effortless.</p>
+              </div>
             </section>
         </div>
 
@@ -158,8 +161,7 @@
           <div class="mr-hl-pin">
             <div class="mr-hl-stage">
               <div class="mr-hl-head">
-                <p class="mr-ch-tag"><span class="mr-ch-min">43'</span><span>Highlights</span><span>Gallery</span></p>
-                <h2 class="mr-ch-title mr-ch-title--sm" id="scg-hl">Every angle</h2>
+                <h2 class="mr-ch-tag" id="scg-hl"><span class="mr-ch-min" aria-hidden="true">43'</span><span>Highlights</span><span class="mr-ch-sub"><span class="sr-only">: </span>Multi-cam, 6 angles</span></h2>
                 <p class="mr-hl-count" aria-hidden="true"><b>Cam 01</b><i> / 06</i></p>
               </div>
               <div class="acc">
@@ -200,8 +202,8 @@
 
         <nav class="mr-end" aria-label="More replays">
             <a class="mr-next" href="../project-ac-milan-2015/" data-replay-next data-minute="44">
-              <span class="mr-next-label">Next fixture</span>
-              <span class="mr-next-min">44'</span>
+              <span class="mr-next-label">Coming up</span>
+              <span class="mr-next-min" aria-hidden="true">44'</span>
               <span class="mr-next-name">AC Milan 2015</span>
               <span class="mr-next-cat">Club</span>
               <span class="mr-next-thumb" aria-hidden="true"><img src="../images/ac-milan-2015/card.webp" alt="" loading="lazy" /></span>

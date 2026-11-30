@@ -83,7 +83,12 @@
       const alt = panels[li].dataset.alt || "";
       img.src = panels[li].dataset.full;
       img.alt = alt;
-      count.textContent = "Cam " + pad(li + 1) + " / " + pad(panels.length);
+      count.innerHTML = "";
+      count.append("Cam " + pad(li + 1) + " / " + pad(panels.length));
+      const sr = document.createElement("span");
+      sr.className = "sr-only";
+      sr.textContent = ": " + alt;
+      count.appendChild(sr);
     };
     const onKey = (e) => {
       if (!lb || !lb.classList.contains("open")) return;
@@ -167,6 +172,8 @@
     const pin = $(".mr-hl-pin", article);
     const panels = $$(".acc-panel", article);
     const camCount = $(".mr-hl-count b", article);
+    const sections = $$(".mr-ch, .mr-hl", article);
+    const acc = $(".acc", article);
 
     /* Smooth scroll for this replay */
     let lenis = opts.lenis || null;
@@ -202,7 +209,7 @@
       panels.forEach((p, k) => p.classList.toggle("on", k === i));
       if (camCount) camCount.textContent = "Cam " + pad(i + 1);
     };
-    const box = lightbox(panels, () => [article]);
+    const box = lightbox(panels, () => [article.closest(".mr-layer") || article]);
     cleanups.push(box.destroy);
     panels.forEach((p, i) => {
       let wasOpen = false;
@@ -244,6 +251,13 @@
         const fill = clamp((top + v.h * 0.6 - r.top) / Math.max(1, r.height));
         chapters.style.setProperty("--fill", fill.toFixed(4));
       }
+      // The chapter crossing the middle of the screen gets the vermillion chip
+      const mid = (scroller ? scroller.getBoundingClientRect().top : 0) + v.h * 0.5;
+      let live = null;
+      sections.forEach((c) => {
+        if (c.getBoundingClientRect().top <= mid) live = c;
+      });
+      sections.forEach((c) => c.classList.toggle("is-live", c === live));
       if (pin && wide.matches && panels.length && !(document.activeElement && document.activeElement.closest && document.activeElement.closest(".mr .acc"))) {
         const r = pin.getBoundingClientRect();
         const top = scroller ? scroller.getBoundingClientRect().top : 0;
@@ -255,6 +269,14 @@
         }
       }
     };
+    // Mobile: the cameras are a swipe strip; the one snapped in is live
+    if (acc) {
+      on(acc, "scroll", () => {
+        if (wide.matches || !panels.length) return;
+        const step = panels[1] ? panels[1].offsetLeft - panels[0].offsetLeft : 1;
+        setPanel(Math.min(panels.length - 1, Math.round(acc.scrollLeft / step)));
+      }, { passive: true });
+    }
     const scrollTarget = scroller || window;
     if (lenis) {
       const off = lenis.on("scroll", tick);
@@ -300,8 +322,8 @@
       addWire(l3, "Lower third");
       addWire(sheet, "Team sheet");
       $$(".mr-ch", article).forEach((c) => {
-        addWire($(".mr-ch-title", c), "H2 · Syne");
-        addWire($(".mr-ch-lead, .mr-ch-text", c), c.id === "brief" ? "Body · Manrope" : "Lead · Syne Medium");
+        addWire($(".mr-ch-title", c), "Headline · Syne");
+        addWire($(".mr-ch-text", c), "Body · Manrope");
       });
       addWire($(".mr-next", article), "Next fixture");
 
@@ -314,46 +336,50 @@
         gsap
           .timeline({ defaults: { ease: "expo.out" } })
           .fromTo(".mr-bug", { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, 0.05)
-          .fromTo(".mr-title .w > span", { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.09 }, 0.15)
+          .fromTo(".mr-title .w > span", { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.09 }, 0)
           .fromTo(".mr-stage .wire", { clipPath: "inset(-3rem 100% -1rem -1rem)" }, { clipPath: "inset(-3rem -1rem -1rem -1rem)", duration: 0.9, ease: "power3.inOut", stagger: 0.1 }, 0.4);
 
         // Kick-off: the cursor drags the cover, lower third and team sheet onto the canvas
         const isHeld = held.matches;
         hero.classList.toggle("is-held", isHeld);
-        const cursor = makeCursor(stage);
-        const kick = gsap.timeline({
-          defaults: { ease: "none" },
-          ...(isHeld
-            ? { scrollTrigger: st({ trigger: hero, start: "top top", end: "bottom bottom", scrub: 0.6, invalidateOnRefresh: true }) }
-            : { delay: 0.5 }),
-        });
-        kick
-          .fromTo(cursor, { x: () => offsetIn(title, stage).x + 30, y: () => offsetIn(title, stage).y + 24, opacity: 0 }, { opacity: 1, duration: 0.03 }, 0)
-          .fromTo(title, { "--r": 0 }, { "--r": 1, duration: 0.14 }, 0.02);
-        drag(kick, { el: frame, box: stage, cursor, from: () => ({ x: Math.min(vw(34), 520), y: vh(14), r: 3 }), grip: { x: 32, y: 26 }, at: 0.06, move: 0.05, dur: 0.18 });
-        kick.fromTo(frame, { "--r": 0 }, { "--r": 1, duration: 0.16, ease: "power1.inOut" }, 0.26);
-        drag(kick, { el: l3, box: stage, cursor, from: () => ({ x: -Math.min(vw(26), 380), y: vh(10), r: -2.5 }), at: 0.34, move: 0.06, dur: 0.14 });
-        kick.fromTo(l3, { "--r": 0 }, { "--r": 1, duration: 0.1 }, 0.5);
-        drag(kick, { el: sheet, box: stage, cursor, from: () => ({ x: Math.min(vw(18), 260), y: -vh(16), r: 2 }), grip: { x: 24, y: 18 }, at: 0.56, move: 0.06, dur: 0.14 });
-        kick
-          .fromTo(sheet, { "--r": 0 }, { "--r": 1, duration: 0.08 }, 0.72)
-          .fromTo($$(".mr-lineup li", sheet), { "--r": 0 }, { "--r": 1, duration: 0.06, stagger: 0.02 }, 0.74)
-          .to(cursor, { x: "+=" + 140, y: "+=" + 70, opacity: 0, duration: 0.08, ease: "power1.in" }, 0.86)
-          .to({}, { duration: isHeld ? 0.1 : 0 });
-        if (!isHeld) kick.timeScale(0.4);
+        if (isHeld) {
+          const cursor = makeCursor(stage);
+          const kick = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: st({ trigger: hero, start: "top top", end: "bottom bottom", scrub: 0.6, invalidateOnRefresh: true }),
+          });
+          kick
+            .fromTo(cursor, { x: () => offsetIn(title, stage).x + 30, y: () => offsetIn(title, stage).y + 24, opacity: 0 }, { opacity: 1, duration: 0.03 }, 0)
+
+          drag(kick, { el: frame, box: stage, cursor, from: () => ({ x: Math.min(vw(34), 520), y: vh(14), r: 3 }), grip: { x: 32, y: 26 }, at: 0.04, move: 0.04, dur: 0.16 });
+          kick.fromTo(frame, { "--r": 0 }, { "--r": 1, duration: 0.14, ease: "power1.inOut" }, 0.2);
+          drag(kick, { el: l3, box: stage, cursor, from: () => ({ x: -Math.min(vw(26), 380), y: vh(10), r: -2.5 }), at: 0.26, move: 0.05, dur: 0.12 });
+          kick.fromTo(l3, { "--r": 0 }, { "--r": 1, duration: 0.08 }, 0.4);
+          drag(kick, { el: sheet, box: stage, cursor, from: () => ({ x: Math.min(vw(18), 260), y: -vh(16), r: 2 }), grip: { x: 24, y: 18 }, at: 0.46, move: 0.05, dur: 0.12 });
+          kick
+            .fromTo(sheet, { "--r": 0 }, { "--r": 1, duration: 0.07 }, 0.6)
+            .fromTo($$(".mr-lineup li", sheet), { "--r": 0 }, { "--r": 1, duration: 0.05, stagger: 0.02 }, 0.62)
+            .to(cursor, { x: "+=" + 140, y: "+=" + 70, opacity: 0, duration: 0.06, ease: "power1.in" }, 0.7)
+            .to({}, { duration: 0.05 }, 0.75);
+        } else {
+          $$(".wire", stage).forEach((w) => w.remove());
+          gsap
+            .timeline({ delay: 0.3, defaults: { ease: "power3.out" } })
+            .fromTo([frame, l3, sheet], { y: 28, opacity: 0, "--r": 0 }, { y: 0, opacity: 1, "--r": 1, duration: 0.8, stagger: 0.12 }, 0.1)
+            .fromTo($$(".mr-lineup li", sheet), { "--r": 0 }, { "--r": 1, duration: 0.4, stagger: 0.06 }, 0.5);
+        }
 
         // Chapters: each one renders as it reaches the middle of the screen
         $$(".mr-ch", article).forEach((c) => {
-          const parts = $$(".mr-ch-title, .mr-ch-text, .mr-ch-lead", c);
+          const parts = $$(".mr-ch-title, .mr-ch-text", c);
           gsap
-            .timeline({ defaults: { ease: "none" }, scrollTrigger: st({ trigger: c, start: "top 88%", end: "top 38%", scrub: 0.5 }) })
-            .fromTo($(".mr-ch-tag", c), { x: -32, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power2.out" }, 0)
-            .fromTo($(".mr-ch-min", c), { "--r": 0, scale: 0.6 }, { "--r": 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.05)
-            .fromTo(parts, { "--r": 0, y: 28 }, { "--r": 1, y: 0, duration: 0.6, stagger: 0.15 }, 0.15);
+            .timeline({ defaults: { ease: "power2.out" }, scrollTrigger: st({ trigger: c, start: "top 85%", toggleActions: "play none none none" }) })
+            .fromTo($(".mr-ch-tag", c), { x: -32, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5 }, 0)
+            .fromTo($(".mr-ch-min", c), { scale: 0.6 }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, 0.1)
+            .fromTo(parts, { "--r": 0, y: 28 }, { "--r": 1, y: 0, duration: 1.1, ease: "power1.inOut", stagger: 0.2 }, 0.2);
         });
 
         // Highlights: the cameras cut in one after another
-        const acc = $(".acc", article);
         gsap.fromTo(
           panels,
           { "--r": 0 },

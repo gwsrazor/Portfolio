@@ -206,6 +206,7 @@
   let scrollBox = null;
   let contentBox = null;
   let sting = null;
+  let loading = null;
   let active = null; // { replay, slug, url }
   let busy = false;
   const behind = () => [bug, $("main"), ticker, $(".skip")].filter(Boolean);
@@ -220,20 +221,25 @@
     layer.setAttribute("aria-label", "Full replay");
     layer.setAttribute("data-lenis-prevent", "");
     layer.innerHTML = '<div class="mr-scroll"><div class="mr-content"></div></div>';
+    loading = document.createElement("p");
+    loading.className = "mr-loading";
+    loading.setAttribute("role", "status");
+    loading.hidden = true;
+    loading.innerHTML = '<span class="bug-dot" aria-hidden="true"></span><span></span>';
     scrollBox = $(".mr-scroll", layer);
     contentBox = $(".mr-content", layer);
     sting = document.createElement("div");
     sting.className = "mr-sting";
     sting.setAttribute("aria-hidden", "true");
     sting.innerHTML = "<i></i><i></i><b><span></span>Replay</b>";
-    document.body.append(layer, sting);
+    document.body.append(layer, sting, loading);
   };
 
   // Stinger: vermillion then graphite sweep across; swap() runs while the screen is covered
   const cut = (label, swap) => {
     if (!animateCuts()) return Promise.resolve(swap());
     $("b", sting).lastChild.textContent = label;
-    const [red, dark] = $$("i", sting);
+    const [dark, red] = $$("i", sting);
     return new Promise((resolve) => {
       gsap
         .timeline({
@@ -243,13 +249,13 @@
           },
         })
         .set(sting, { visibility: "visible" })
-        .fromTo(red, { xPercent: -130 }, { xPercent: 0, duration: 0.42, ease: "power3.in" }, 0)
-        .fromTo(dark, { xPercent: -130 }, { xPercent: 0, duration: 0.42, ease: "power3.in" }, 0.08)
+        .fromTo(dark, { xPercent: -130 }, { xPercent: 0, duration: 0.42, ease: "power3.in" }, 0)
+        .fromTo(red, { xPercent: -130 }, { xPercent: 0, duration: 0.42, ease: "power3.in" }, 0.06)
         .fromTo($("b", sting), { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out" }, 0.3)
-        .add(() => swap(), 0.52)
-        .to($("b", sting), { opacity: 0, x: 40, duration: 0.2, ease: "power2.in" }, 0.7)
-        .to(dark, { xPercent: 130, duration: 0.45, ease: "power3.out" }, 0.78)
-        .to(red, { xPercent: 130, duration: 0.45, ease: "power3.out" }, 0.86);
+        .add(() => swap(), 0.5)
+        .to($("b", sting), { opacity: 0, x: 40, duration: 0.2, ease: "power2.in" }, 0.75)
+        .to(red, { xPercent: 130, duration: 0.45, ease: "power3.out" }, 0.8)
+        .to(dark, { xPercent: 130, duration: 0.45, ease: "power3.out" }, 0.9);
     });
   };
 
@@ -268,6 +274,19 @@
       });
     });
     return { article: document.importNode(article, true), title: parsed.title, url: url.href };
+  };
+
+  // Slow network: say so after a beat, in the bug's place
+  const withLoading = (promise) => {
+    const t = setTimeout(() => {
+      $("span + span", loading).textContent = "Loading replay";
+      loading.hidden = false;
+    }, 250);
+    const done = () => {
+      clearTimeout(t);
+      loading.hidden = true;
+    };
+    return promise.then((v) => (done(), v), (e) => { done(); throw e; });
   };
 
   const slugOf = (url) => (url.match(/project-([^/]+)\//) || [])[1];
@@ -289,6 +308,8 @@
       }),
     };
     const h1 = $(".mr-title", data.article);
+    layer.removeAttribute("aria-label");
+    layer.setAttribute("aria-labelledby", h1.id);
     h1.setAttribute("tabindex", "-1");
     h1.focus({ preventScroll: true });
   };
@@ -298,7 +319,7 @@
     busy = true;
     try {
       if (!layer) buildLayer();
-      const data = await fetchReplay(href);
+      const data = await withLoading(fetchReplay(href));
       await cut("Replay", () => {
         layer.hidden = false;
         doc.classList.add("has-replay");
@@ -319,7 +340,7 @@
     if (busy) return;
     busy = true;
     try {
-      const data = await fetchReplay(href);
+      const data = await withLoading(fetchReplay(href));
       await cut("Next fixture", () => {
         mountReplay(data);
         history.replaceState({ replay: data.url }, "", data.url);
