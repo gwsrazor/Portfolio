@@ -196,6 +196,205 @@
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 
+  /* ── Full replay: a project plays in a pinned overlay over the match ──
+     The page behind keeps its place; the replay's clock carries on from the replay's minute.
+     Falls back to the project page if anything fails. */
+  const replayLinks = $$(".replay-link");
+  const homeURL = location.pathname + location.search;
+  const homeTitle = document.title;
+  let layer = null;
+  let scrollBox = null;
+  let contentBox = null;
+  let sting = null;
+  let active = null; // { replay, slug, url }
+  let busy = false;
+  const behind = () => [bug, $("main"), ticker, $(".skip")].filter(Boolean);
+  const animateCuts = () => hasGsap && !reduce.matches;
+
+  const buildLayer = () => {
+    layer = document.createElement("div");
+    layer.className = "mr-layer";
+    layer.hidden = true;
+    layer.setAttribute("role", "dialog");
+    layer.setAttribute("aria-modal", "true");
+    layer.setAttribute("aria-label", "Full replay");
+    layer.setAttribute("data-lenis-prevent", "");
+    layer.innerHTML = '<div class="mr-scroll"><div class="mr-content"></div></div>';
+    scrollBox = $(".mr-scroll", layer);
+    contentBox = $(".mr-content", layer);
+    sting = document.createElement("div");
+    sting.className = "mr-sting";
+    sting.setAttribute("aria-hidden", "true");
+    sting.innerHTML = "<i></i><i></i><b><span></span>Replay</b>";
+    document.body.append(layer, sting);
+  };
+
+  // Stinger: vermillion then graphite sweep across; swap() runs while the screen is covered
+  const cut = (label, swap) => {
+    if (!animateCuts()) return Promise.resolve(swap());
+    $("b", sting).lastChild.textContent = label;
+    const [red, dark] = $$("i", sting);
+    return new Promise((resolve) => {
+      gsap
+        .timeline({
+          onComplete: () => {
+            gsap.set(sting, { visibility: "hidden" });
+            resolve();
+          },
+        })
+        .set(sting, { visibility: "visible" })
+        .fromTo(red, { xPercent: -130 }, { xPercent: 0, duration: 0.42, ease: "power3.in" }, 0)
+        .fromTo(dark, { xPercent: -130 }, { xPercent: 0, duration: 0.42, ease: "power3.in" }, 0.08)
+        .fromTo($("b", sting), { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out" }, 0.3)
+        .add(() => swap(), 0.52)
+        .to($("b", sting), { opacity: 0, x: 40, duration: 0.2, ease: "power2.in" }, 0.7)
+        .to(dark, { xPercent: 130, duration: 0.45, ease: "power3.out" }, 0.78)
+        .to(red, { xPercent: 130, duration: 0.45, ease: "power3.out" }, 0.86);
+    });
+  };
+
+  const fetchReplay = async (href) => {
+    const url = new URL(href, location.href);
+    const res = await fetch(url.href, { credentials: "same-origin" });
+    if (!res.ok) throw new Error("replay " + res.status);
+    const parsed = new DOMParser().parseFromString(await res.text(), "text/html");
+    const article = parsed.querySelector("article.mr");
+    if (!article) throw new Error("no replay");
+    // Paths in the project page are relative to it: resolve them against its URL
+    article.querySelectorAll("[src], [href], [data-full]").forEach((el) => {
+      ["src", "href", "data-full"].forEach((attr) => {
+        const v = el.getAttribute(attr);
+        if (v && !/^(#|[a-z]+:)/i.test(v)) el.setAttribute(attr, new URL(v, url.href).href);
+      });
+    });
+    return { article: document.importNode(article, true), title: parsed.title, url: url.href };
+  };
+
+  const slugOf = (url) => (url.match(/project-([^/]+)\//) || [])[1];
+  const homeReplay = (slug) => (slug ? $('.replay-link[href="project-' + slug + '/"]') : null);
+
+  const mountReplay = (data) => {
+    if (active) active.replay.destroy();
+    contentBox.replaceChildren(data.article);
+    scrollBox.scrollTop = 0;
+    document.title = data.title || homeTitle;
+    active = {
+      slug: slugOf(data.url),
+      url: data.url,
+      replay: window.LiveReplay.mount(data.article, {
+        scroller: scrollBox,
+        content: contentBox,
+        onExit: (where) => exitReplay(where),
+        onNext: (href) => nextReplay(href),
+      }),
+    };
+    const h1 = $(".mr-title", data.article);
+    h1.setAttribute("tabindex", "-1");
+    h1.focus({ preventScroll: true });
+  };
+
+  const openReplay = async (href, push) => {
+    if (busy || !window.LiveReplay) return;
+    busy = true;
+    try {
+      if (!layer) buildLayer();
+      const data = await fetchReplay(href);
+      await cut("Replay", () => {
+        layer.hidden = false;
+        doc.classList.add("has-replay");
+        behind().forEach((el) => (el.inert = true));
+        if (lenis) lenis.stop();
+        setMenu(false);
+        mountReplay(data);
+        if (push) history.pushState({ replay: data.url }, "", data.url);
+      });
+    } catch (err) {
+      location.href = href; // the project page itself
+    } finally {
+      busy = false;
+    }
+  };
+
+  const nextReplay = async (href) => {
+    if (busy) return;
+    busy = true;
+    try {
+      const data = await fetchReplay(href);
+      await cut("Next fixture", () => {
+        mountReplay(data);
+        history.replaceState({ replay: data.url }, "", data.url);
+      });
+    } catch (err) {
+      location.href = href;
+    } finally {
+      busy = false;
+    }
+  };
+
+  // Close: back to the match, on the replay that was just watched (or half-time after the last one)
+  let exitTo = null;
+  const closeReplay = (where) => {
+    if (!active) return Promise.resolve();
+    const slug = active.slug;
+    return cut("Live", () => {
+      active.replay.destroy();
+      active = null;
+      contentBox.replaceChildren();
+      layer.hidden = true;
+      doc.classList.remove("has-replay");
+      behind().forEach((el) => (el.inert = false));
+      document.title = homeTitle;
+      const toHT = where === "about";
+      const link = toHT ? null : homeReplay(slug);
+      const target = toHT ? document.getElementById("about") : link ? link.closest(".replay") : null;
+      if (lenis) {
+        lenis.start();
+        lenis.resize();
+        if (target) lenis.scrollTo(target, { immediate: true, force: true, offset: toHT ? 0 : -window.innerHeight * 0.18 });
+      } else if (target) target.scrollIntoView({ block: toHT ? "start" : "center" });
+      measure();
+      tick();
+      if (hasGsap) ScrollTrigger.refresh();
+      const focusEl = link || target;
+      if (focusEl) {
+        if (!link && !focusEl.hasAttribute("tabindex")) focusEl.setAttribute("tabindex", "-1");
+        focusEl.focus({ preventScroll: true });
+      }
+    });
+  };
+  const exitReplay = (where) => {
+    if (busy) return;
+    if (history.state && history.state.replay) {
+      exitTo = where; // popstate does the closing, so the Back button and this button agree
+      history.back();
+    } else {
+      closeReplay(where);
+      history.replaceState(null, "", homeURL + (where === "about" ? "#about" : ""));
+    }
+  };
+  window.addEventListener("popstate", (e) => {
+    const s = e.state;
+    if (s && s.replay) {
+      if (!active) openReplay(s.replay, false);
+      else if (s.replay !== active.url) nextReplay(s.replay);
+    } else if (active) {
+      const where = exitTo;
+      exitTo = null;
+      closeReplay(where).then(() => {
+        if (where === "about") history.replaceState(null, "", homeURL + "#about");
+      });
+    }
+  });
+
+  replayLinks.forEach((a) => {
+    a.addEventListener("click", (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (!window.LiveReplay || !window.fetch) return;
+      e.preventDefault();
+      openReplay(a.getAttribute("href"), true);
+    });
+  });
+
   /* ── Motion (skipped for reduced motion) ───── */
   if (!hasGsap || reduce.matches) return;
   doc.classList.add("is-build");

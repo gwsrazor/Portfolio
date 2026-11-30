@@ -25,10 +25,12 @@
   <meta name="twitter:title" content="International Cricket Council: Nicolas Bousset">
   <meta name="twitter:description" content="Case study: ICC. Full redesign of the ICC's digital platforms for 2.5 billion cricket fans: editorial hubs, tournament centres, and live matchcenters.">
   <meta name="twitter:image" content="https://nicolas-bousset.com/images/icc/cover.webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/project.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/live.css" />
+    <link rel="stylesheet" href="../assets/replay.css" />
+    <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,145 +50,134 @@
   }
   </script>
   </head>
-  <body>
-    <div class="progress" aria-hidden="true"></div>
+  <body class="is-replay-page">
+    <a class="skip" href="#main">Skip to content</a>
     <div class="grain" aria-hidden="true"></div>
-    <div class="cursor" aria-hidden="true"></div>
-    <div class="cursor-dot" aria-hidden="true"></div>
+    <main id="main">
+      <article class="mr" data-replay="icc" data-minute="17" data-end="22" aria-labelledby="icc-title">
+        <header class="mr-bug">
+          <a class="bug-logo" href="../" data-replay-exit="work"><img src="../logo.svg" alt="Nicolas Bousset, back to the match" width="36" height="28" /></a>
+          <span class="bug-live mr-live"><span class="replay-badge-mark" aria-hidden="true"></span>Replay</span>
+          <span class="bug-clock" aria-hidden="true" data-replay-clock>17:00</span>
+          <span class="mr-bug-name" aria-hidden="true">International Cricket Council</span>
+          <a class="mr-close" href="../#work" data-replay-exit="work"><span>Back to the match</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg></a>
+        </header>
 
-    <nav class="nav" aria-label="Main navigation">
-      <div class="container nav-inner">
-        <a href="../" class="nav-logo hoverable"><img src="../logo.svg" alt="NB." width="47" height="36" /></a>
-        <a href="../#work" class="back-link hoverable"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M5 12L12 19M5 12L12 5" /></svg> All Projects</a>
-      </div>
-    </nav>
-
-    <main>
-      <header class="hero container">
-        <div class="hero-top">
-          <p class="eyebrow">Creative Direction · 2023</p>
-          <p class="label">Case 03 / 08</p>
-        </div>
-        <div class="hero-grid">
-          <h1 class="hero-title" aria-label="International Cricket Council" style="--fit-d: 6.67; --fit-m: 6.67">
-          <span class="line"><span>International</span></span>
-          <span class="line"><span><em class="accent">Cricket Council</em></span></span>
-          </h1>
-          <div class="hero-side">
-            <p class="hero-sub">Rebranding of the ICC's digital platforms, building a full sport experience from editorial news to data-rich live matchcenters, for 2.5 billion fans worldwide.</p>
-            <p class="label" id="deliverables">Deliverables</p>
-            <ul class="tags" role="list" aria-labelledby="deliverables"><li class="tag">Creative Direction</li><li class="tag">UI/UX Design</li><li class="tag">Web</li><li class="tag">App</li></ul>
-          </div>
-        </div>
-        <div class="facts reveal-stagger">
-          <div class="fact"><p class="label">Client</p><p class="fact-value">International Cricket Council (ICC)</p></div>
-          <div class="fact"><p class="label">Year</p><p class="fact-value">2023</p></div>
-          <div class="fact"><p class="label">Role</p><p class="fact-value">Creative Director</p></div>
-        </div>
-        <div class="cover reveal">
-          <img src="../images/icc/cover.webp" alt="ICC logo in white over blue-tinted app screens" width="2544" height="1090" fetchpriority="high" />
-        </div>
-      </header>
-
-      <section class="body" aria-label="Case study">
-        <div class="container body-grid">
-        <nav class="rail" aria-label="Chapters">
-          <p class="label">Chapters</p>
-          <ol>
-            <li><a href="#brief" class="hoverable active"><span>01</span>Brief</a></li>
-            <li><a href="#challenge" class="hoverable"><span>02</span>Challenge</a></li>
-            <li><a href="#approach" class="hoverable"><span>03</span>Approach</a></li>
-            <li><a href="#gallery" class="hoverable"><span>04</span>Gallery</a></li>
-          </ol>
-        </nav>
-          <div class="chapters">
-            <section class="chapter" id="brief" data-chapter aria-labelledby="brief-title">
-              <p class="ch-num"><b>01</b><span>Brief</span></p>
-              <h2 class="ch-title reveal" id="brief-title">Taking cricket <span class="accent">digital-first</span> on the world stage.</h2>
-              <p class="ch-text reveal">Cricket is the second most-watched sport globally, yet the ICC's digital presence felt like an afterthought: a legacy platform weighed down by outdated information architecture and a visual language that didn't reflect the energy of the sport or the passion of its 2.5 billion fans worldwide.</p>
-            </section>
-            <section class="chapter" id="challenge" data-chapter aria-labelledby="challenge-title">
-              <h2 class="ch-num" id="challenge-title"><b>02</b><span>Challenge</span></h2>
-              <p class="ch-lead reveal"><strong>The brief:</strong> completely rethink the ICC's web &amp; app experiences, from editorial content and tournament hubs to live matchcenters packed with ball-by-ball data, player stats, and real-time commentary, all unified under a fresh digital identity that could flex across World Cups, bilateral series, and regional qualifiers.</p>
-            </section>
-            <section class="chapter" id="approach" data-chapter aria-labelledby="approach-title">
-              <h2 class="ch-num" id="approach-title"><b>03</b><span>Approach</span></h2>
-              <p class="ch-lead reveal">I directed the creative vision for the entire platform by designing a modular system that could adapt to the rhythms of the cricket calendar, scaling up for major tournaments and scaling down for quieter periods. All this while staying relevant between tournaments, not just during them.</p>
-            </section>
-          </div>
-        </div>
-      </section>
-
-      <section class="gallery" id="gallery" data-chapter aria-label="Project gallery">
-        <div class="acc-pin">
-          <div class="acc-sticky">
-            <div class="container g-head">
-              <div>
-                <p class="ch-num"><b>04</b><span>Gallery</span></p>
-                <h2 class="ch-title">Project <span class="accent">gallery</span></h2>
+        <section class="mr-hero" aria-label="Kick-off">
+          <div class="mr-stage">
+            <div class="mr-kick">
+              <p class="mr-eyebrow">Creative Direction · 2023</p>
+              <p class="mr-case">Replay 03 / 08</p>
+            </div>
+            <h1 class="mr-title" id="icc-title" aria-label="International Cricket Council" style="--fit: 6.5"><span class="w"><span>International</span></span><span class="w"><span><em>Cricket Council</em></span></span></h1>
+            <div class="mr-shot">
+              <figure class="replay-frame mr-frame">
+                <img src="../images/icc/cover.webp" alt="ICC logo in white over blue-tinted app screens" width="2544" height="1090" fetchpriority="high" />
+                <span class="replay-badge" aria-hidden="true"><span class="replay-badge-mark"></span>Replay</span>
+                <span class="replay-minute" aria-hidden="true">17'</span>
+              </figure>
+              <div class="l3 mr-l3">
+                <div class="l3-head"><p class="l3-name">International Cricket Council</p><p class="l3-strap"><span>2023</span><span>Federation</span></p></div>
+                <p class="l3-desc">Rebranding of the ICC's digital platforms, building a full sport experience from editorial news to data-rich live matchcenters, for 2.5 billion fans worldwide.</p>
               </div>
-              <p class="g-hint"><span class="label">Scroll or hover to browse</span><span class="g-count" aria-hidden="true"><b>01</b><i> / 06</i></span></p>
             </div>
-            <div class="acc">
-          <button type="button" class="acc-panel hoverable" data-full="../images/icc/gallery-1.webp" data-alt="ICC website on laptop and phone, leading with a Test cricket news story" aria-label="View image 01 of 06 full screen: ICC website on laptop and phone, leading with a Test cricket news story">
-            <img src="../images/icc/gallery-1.webp" alt="" loading="eager" decoding="async" />
-            <span class="acc-num" aria-hidden="true">(01)</span>
-            <span class="acc-cap" aria-hidden="true"><b>(01)</b>View full screen<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></i></span>
-          </button>
-          <button type="button" class="acc-panel hoverable" data-full="../images/icc/gallery-2.webp" data-alt="ICC match centre on two laptops: New Zealand v Pakistan live score and the full scorecard" aria-label="View image 02 of 06 full screen: ICC match centre on two laptops: New Zealand v Pakistan live score and the full scorecard">
-            <img src="../images/icc/gallery-2.webp" alt="" loading="lazy" decoding="async" />
-            <span class="acc-num" aria-hidden="true">(02)</span>
-            <span class="acc-cap" aria-hidden="true"><b>(02)</b>View full screen<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></i></span>
-          </button>
-          <button type="button" class="acc-panel hoverable" data-full="../images/icc/gallery-3.webp" data-alt="ICC website on three laptops: fixtures, player rankings and a news story" aria-label="View image 03 of 06 full screen: ICC website on three laptops: fixtures, player rankings and a news story">
-            <img src="../images/icc/gallery-3.webp" alt="" loading="lazy" decoding="async" />
-            <span class="acc-num" aria-hidden="true">(03)</span>
-            <span class="acc-cap" aria-hidden="true"><b>(03)</b>View full screen<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></i></span>
-          </button>
-          <button type="button" class="acc-panel hoverable" data-full="../images/icc/gallery-4.webp" data-alt="ICC app on two phones: fixtures list and a batting scorecard" aria-label="View image 04 of 06 full screen: ICC app on two phones: fixtures list and a batting scorecard">
-            <img src="../images/icc/gallery-4.webp" alt="" loading="lazy" decoding="async" />
-            <span class="acc-num" aria-hidden="true">(04)</span>
-            <span class="acc-cap" aria-hidden="true"><b>(04)</b>View full screen<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></i></span>
-          </button>
-          <button type="button" class="acc-panel hoverable" data-full="../images/icc/gallery-5.webp" data-alt="ICC app on two phones: New Zealand v Pakistan live match with run-rate and score charts" aria-label="View image 05 of 06 full screen: ICC app on two phones: New Zealand v Pakistan live match with run-rate and score charts">
-            <img src="../images/icc/gallery-5.webp" alt="" loading="lazy" decoding="async" />
-            <span class="acc-num" aria-hidden="true">(05)</span>
-            <span class="acc-cap" aria-hidden="true"><b>(05)</b>View full screen<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></i></span>
-          </button>
-          <button type="button" class="acc-panel hoverable" data-full="../images/icc/gallery-6.webp" data-alt="ICC app on three phones: Hall of Fame, news stories and photo galleries" aria-label="View image 06 of 06 full screen: ICC app on three phones: Hall of Fame, news stories and photo galleries">
-            <img src="../images/icc/gallery-6.webp" alt="" loading="lazy" decoding="async" />
-            <span class="acc-num" aria-hidden="true">(06)</span>
-            <span class="acc-cap" aria-hidden="true"><b>(06)</b>View full screen<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></i></span>
-          </button>
+            <div class="mr-sheet" aria-label="Team sheet">
+              <dl class="mr-facts">
+              <div><dt>Client</dt><dd>International Cricket Council (ICC)</dd></div>
+              <div><dt>Year</dt><dd>2023</dd></div>
+              <div><dt>Role</dt><dd>Creative Director</dd></div>
+              </dl>
+              <div class="mr-lineup">
+                <p class="mr-sheet-label" id="icc-lineup">Line-up</p>
+                <ol aria-labelledby="icc-lineup">
+              <li><span class="mr-no">01</span><span class="mr-pos">Creative Direction</span></li>
+              <li><span class="mr-no">02</span><span class="mr-pos">UI/UX Design</span></li>
+              <li><span class="mr-no">03</span><span class="mr-pos">Web</span></li>
+              <li><span class="mr-no">04</span><span class="mr-pos">App</span></li>
+                </ol>
+              </div>
             </div>
           </div>
+        </section>
+
+        <div class="mr-chapters">
+            <section class="mr-ch" id="brief" aria-labelledby="icc-brief">
+              <p class="mr-ch-tag"><span class="mr-ch-min">18'</span><span>Team talk</span><span>Brief</span></p>
+              <h2 class="mr-ch-title" id="icc-brief">Taking cricket <span class="accent">digital-first</span> on the world stage.</h2>
+              <p class="mr-ch-text">Cricket is the second most-watched sport globally, yet the ICC's digital presence felt like an afterthought: a legacy platform weighed down by outdated information architecture and a visual language that didn't reflect the energy of the sport or the passion of its 2.5 billion fans worldwide.</p>
+            </section>
+            <section class="mr-ch" id="challenge" aria-labelledby="icc-challenge">
+              <p class="mr-ch-tag"><span class="mr-ch-min">19'</span><span>First half</span><span>Challenge</span></p>
+              <h2 class="mr-ch-title mr-ch-title--sm" id="icc-challenge">The challenge</h2>
+              <p class="mr-ch-lead"><strong>The brief:</strong> completely rethink the ICC's web &amp; app experiences, from editorial content and tournament hubs to live matchcenters packed with ball-by-ball data, player stats, and real-time commentary, all unified under a fresh digital identity that could flex across World Cups, bilateral series, and regional qualifiers.</p>
+            </section>
+            <section class="mr-ch" id="approach" aria-labelledby="icc-approach">
+              <p class="mr-ch-tag"><span class="mr-ch-min">20'</span><span>Second half</span><span>Approach</span></p>
+              <h2 class="mr-ch-title mr-ch-title--sm" id="icc-approach">The approach</h2>
+              <p class="mr-ch-lead">I directed the creative vision for the entire platform by designing a modular system that could adapt to the rhythms of the cricket calendar, scaling up for major tournaments and scaling down for quieter periods. All this while staying relevant between tournaments, not just during them.</p>
+            </section>
         </div>
-      </section>
 
-      <nav class="pn container" aria-label="More projects">
-        <a href="../project-bein-sports/" class="pn-row hoverable">
-          <span class="eyebrow">Previous project</span>
-          <span class="pn-name">beIN Sports</span>
-          <span class="pn-thumb" aria-hidden="true"><img src="../images/bein-sports/card.webp" alt="" loading="lazy" /></span>
-        </a>
-        <a href="../project-qatar-2022/" class="pn-row hoverable">
-          <span class="eyebrow">Next project</span>
-          <span class="pn-name">Qatar 2022</span>
-          <span class="pn-thumb" aria-hidden="true"><img src="../images/qatar-2022/card.webp" alt="" loading="lazy" /></span>
-        </a>
-      </nav>
+        <section class="mr-hl" id="highlights" aria-labelledby="icc-hl">
+          <div class="mr-hl-pin">
+            <div class="mr-hl-stage">
+              <div class="mr-hl-head">
+                <p class="mr-ch-tag"><span class="mr-ch-min">21'</span><span>Highlights</span><span>Gallery</span></p>
+                <h2 class="mr-ch-title mr-ch-title--sm" id="icc-hl">Every angle</h2>
+                <p class="mr-hl-count" aria-hidden="true"><b>Cam 01</b><i> / 06</i></p>
+              </div>
+              <div class="acc">
+              <button type="button" class="acc-panel" data-full="../images/icc/gallery-1.webp" data-alt="ICC website on laptop and phone, leading with a Test cricket news story" aria-label="Camera 1 of 6, view full screen: ICC website on laptop and phone, leading with a Test cricket news story">
+                <img src="../images/icc/gallery-1.webp" alt="" loading="lazy" decoding="async" />
+                <span class="acc-cam" aria-hidden="true"><i></i>Cam 01</span>
+                <span class="acc-cap" aria-hidden="true">Full screen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+              </button>
+              <button type="button" class="acc-panel" data-full="../images/icc/gallery-2.webp" data-alt="ICC match centre on two laptops: New Zealand v Pakistan live score and the full scorecard" aria-label="Camera 2 of 6, view full screen: ICC match centre on two laptops: New Zealand v Pakistan live score and the full scorecard">
+                <img src="../images/icc/gallery-2.webp" alt="" loading="lazy" decoding="async" />
+                <span class="acc-cam" aria-hidden="true"><i></i>Cam 02</span>
+                <span class="acc-cap" aria-hidden="true">Full screen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+              </button>
+              <button type="button" class="acc-panel" data-full="../images/icc/gallery-3.webp" data-alt="ICC website on three laptops: fixtures, player rankings and a news story" aria-label="Camera 3 of 6, view full screen: ICC website on three laptops: fixtures, player rankings and a news story">
+                <img src="../images/icc/gallery-3.webp" alt="" loading="lazy" decoding="async" />
+                <span class="acc-cam" aria-hidden="true"><i></i>Cam 03</span>
+                <span class="acc-cap" aria-hidden="true">Full screen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+              </button>
+              <button type="button" class="acc-panel" data-full="../images/icc/gallery-4.webp" data-alt="ICC app on two phones: fixtures list and a batting scorecard" aria-label="Camera 4 of 6, view full screen: ICC app on two phones: fixtures list and a batting scorecard">
+                <img src="../images/icc/gallery-4.webp" alt="" loading="lazy" decoding="async" />
+                <span class="acc-cam" aria-hidden="true"><i></i>Cam 04</span>
+                <span class="acc-cap" aria-hidden="true">Full screen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+              </button>
+              <button type="button" class="acc-panel" data-full="../images/icc/gallery-5.webp" data-alt="ICC app on two phones: New Zealand v Pakistan live match with run-rate and score charts" aria-label="Camera 5 of 6, view full screen: ICC app on two phones: New Zealand v Pakistan live match with run-rate and score charts">
+                <img src="../images/icc/gallery-5.webp" alt="" loading="lazy" decoding="async" />
+                <span class="acc-cam" aria-hidden="true"><i></i>Cam 05</span>
+                <span class="acc-cap" aria-hidden="true">Full screen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+              </button>
+              <button type="button" class="acc-panel" data-full="../images/icc/gallery-6.webp" data-alt="ICC app on three phones: Hall of Fame, news stories and photo galleries" aria-label="Camera 6 of 6, view full screen: ICC app on three phones: Hall of Fame, news stories and photo galleries">
+                <img src="../images/icc/gallery-6.webp" alt="" loading="lazy" decoding="async" />
+                <span class="acc-cam" aria-hidden="true"><i></i>Cam 06</span>
+                <span class="acc-cap" aria-hidden="true">Full screen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+              </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <nav class="mr-end" aria-label="More replays">
+            <a class="mr-next" href="../project-qatar-2022/" data-replay-next data-minute="22">
+              <span class="mr-next-label">Next fixture</span>
+              <span class="mr-next-min">22'</span>
+              <span class="mr-next-name">Qatar 2022</span>
+              <span class="mr-next-cat">Hospitality App</span>
+              <span class="mr-next-thumb" aria-hidden="true"><img src="../images/qatar-2022/card.webp" alt="" loading="lazy" /></span>
+              <span class="mr-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H19M19 12L12 5M19 12L12 19" /></svg></span>
+            </a>
+            <a class="mr-prev" href="../project-bein-sports/" data-replay-next data-minute="11"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M5 12L12 19M5 12L12 5" /></svg><span>Previous replay</span><b>beIN Sports</b></a>
+        </nav>
+      </article>
     </main>
-
-    <footer class="footer">
-      <div class="container footer-inner">
-        <p class="footer-copy">&copy; 2026 Nicolas Bousset. All rights reserved.</p>
-        <ul class="footer-links">
-          <li><a href="https://www.linkedin.com/in/nicolas-bousset-43657762/" target="_blank" rel="noopener noreferrer" class="hoverable">LinkedIn</a></li>
-          <li><a href="https://www.behance.net/NicolasBousset/projects" target="_blank" rel="noopener noreferrer" class="hoverable">Behance</a></li>
-        </ul>
-      </div>
-    </footer>
-
-    <script src="../assets/project.js" defer></script>
+    <script src="../assets/vendor/gsap.min.js" defer></script>
+    <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="../assets/vendor/lenis.min.js" defer></script>
+    <script src="../assets/replay.js" defer></script>
   </body>
 </html>

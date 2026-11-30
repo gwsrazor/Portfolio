@@ -25,10 +25,12 @@
   <meta name="twitter:title" content="RMC Sport: Nicolas Bousset">
   <meta name="twitter:description" content="Case study: RMC Sport. End-to-end streaming platform for Altice Media: live channels, on-demand replays, and documentaries across TV, web, and mobile.">
   <meta name="twitter:image" content="https://nicolas-bousset.com/images/rmc-sport/cover.webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/project.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/live.css" />
+    <link rel="stylesheet" href="../assets/replay.css" />
+    <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,145 +50,135 @@
   }
   </script>
   </head>
-  <body>
-    <div class="progress" aria-hidden="true"></div>
+  <body class="is-replay-page">
+    <a class="skip" href="#main">Skip to content</a>
     <div class="grain" aria-hidden="true"></div>
-    <div class="cursor" aria-hidden="true"></div>
-    <div class="cursor-dot" aria-hidden="true"></div>
+    <main id="main">
+      <article class="mr" data-replay="rmc-sport" data-minute="33" data-end="39" aria-labelledby="rmc-sport-title">
+        <header class="mr-bug">
+          <a class="bug-logo" href="../" data-replay-exit="work"><img src="../logo.svg" alt="Nicolas Bousset, back to the match" width="36" height="28" /></a>
+          <span class="bug-live mr-live"><span class="replay-badge-mark" aria-hidden="true"></span>Replay</span>
+          <span class="bug-clock" aria-hidden="true" data-replay-clock>33:00</span>
+          <span class="mr-bug-name" aria-hidden="true">RMC Sport</span>
+          <a class="mr-close" href="../#work" data-replay-exit="work"><span>Back to the match</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg></a>
+        </header>
 
-    <nav class="nav" aria-label="Main navigation">
-      <div class="container nav-inner">
-        <a href="../" class="nav-logo hoverable"><img src="../logo.svg" alt="NB." width="47" height="36" /></a>
-        <a href="../#work" class="back-link hoverable"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M5 12L12 19M5 12L12 5" /></svg> All Projects</a>
-      </div>
-    </nav>
-
-    <main>
-      <header class="hero container">
-        <div class="hero-top">
-          <p class="eyebrow">Creative Direction · 2020</p>
-          <p class="label">Case 06 / 08</p>
-        </div>
-        <div class="hero-grid">
-          <h1 class="hero-title" aria-label="RMC Sport" style="--fit-d: 10; --fit-m: 14">
-          <span class="line"><span>RMC</span></span>
-          <span class="line"><span><em class="accent">Sport</em></span></span>
-          </h1>
-          <div class="hero-side">
-            <p class="hero-sub">End-to-end OTT platform for Altice Media: live channels, on-demand replays, and documentaries across TV, web, and mobile.</p>
-            <p class="label" id="deliverables">Deliverables</p>
-            <ul class="tags" role="list" aria-labelledby="deliverables"><li class="tag">Creative Direction</li><li class="tag">UI/UX Design</li><li class="tag">Web</li><li class="tag">App</li><li class="tag">TV</li></ul>
-          </div>
-        </div>
-        <div class="facts reveal-stagger">
-          <div class="fact"><p class="label">Client</p><p class="fact-value">Altice Media / RMC Sport</p></div>
-          <div class="fact"><p class="label">Year</p><p class="fact-value">2020</p></div>
-          <div class="fact"><p class="label">Role</p><p class="fact-value">Creative Director</p></div>
-        </div>
-        <div class="cover reveal">
-          <img src="../images/rmc-sport/cover.webp" alt="RMC Sport logo on a TV in a blue-tinted living room" width="2544" height="1090" fetchpriority="high" />
-        </div>
-      </header>
-
-      <section class="body" aria-label="Case study">
-        <div class="container body-grid">
-        <nav class="rail" aria-label="Chapters">
-          <p class="label">Chapters</p>
-          <ol>
-            <li><a href="#brief" class="hoverable active"><span>01</span>Brief</a></li>
-            <li><a href="#challenge" class="hoverable"><span>02</span>Challenge</a></li>
-            <li><a href="#approach" class="hoverable"><span>03</span>Approach</a></li>
-            <li><a href="#gallery" class="hoverable"><span>04</span>Gallery</a></li>
-          </ol>
-        </nav>
-          <div class="chapters">
-            <section class="chapter" id="brief" data-chapter aria-labelledby="brief-title">
-              <p class="ch-num"><b>01</b><span>Brief</span></p>
-              <h2 class="ch-title reveal" id="brief-title">Building <span class="accent">an OTT platform</span> from the ground up.</h2>
-              <p class="ch-text reveal">When Altice Media acquired premium sports broadcasting rights in France, they needed an entirely new streaming platform. Fast. RMC Sport had to launch as a credible challenger to established players, delivering live channels, on-demand replays, highlights, and documentaries across every screen: mobile, tablet, web, and connected TV.</p>
-            </section>
-            <section class="chapter" id="challenge" data-chapter aria-labelledby="challenge-title">
-              <h2 class="ch-num" id="challenge-title"><b>02</b><span>Challenge</span></h2>
-              <p class="ch-lead reveal"><strong>The brief was ambitious:</strong> design a complete OTT ecosystem from scratch, with a visual identity bold enough to hold its own against established streaming incumbents, flexible enough to scale across platforms with fundamentally different interaction paradigms: touch, cursor, and remote control.</p>
-            </section>
-            <section class="chapter" id="approach" data-chapter aria-labelledby="approach-title">
-              <h2 class="ch-num" id="approach-title"><b>03</b><span>Approach</span></h2>
-              <p class="ch-lead reveal">I directed the creative vision across all platforms, establishing a shared design language that adapted to each context. The TV experience prioritised lean-back browsing and full-screen immersion, while mobile focused on quick-access live scores and one-tap viewing.</p>
-            </section>
-          </div>
-        </div>
-      </section>
-
-      <section class="gallery" id="gallery" data-chapter aria-label="Project gallery">
-        <div class="acc-pin">
-          <div class="acc-sticky">
-            <div class="container g-head">
-              <div>
-                <p class="ch-num"><b>04</b><span>Gallery</span></p>
-                <h2 class="ch-title">Project <span class="accent">gallery</span></h2>
+        <section class="mr-hero" aria-label="Kick-off">
+          <div class="mr-stage">
+            <div class="mr-kick">
+              <p class="mr-eyebrow">Creative Direction · 2020</p>
+              <p class="mr-case">Replay 06 / 08</p>
+            </div>
+            <h1 class="mr-title" id="rmc-sport-title" aria-label="RMC Sport" style="--fit: 9.5"><span class="w"><span>RMC</span></span><span class="w"><span><em>Sport</em></span></span></h1>
+            <div class="mr-shot">
+              <figure class="replay-frame mr-frame">
+                <img src="../images/rmc-sport/cover.webp" alt="RMC Sport logo on a TV in a blue-tinted living room" width="2544" height="1090" fetchpriority="high" />
+                <span class="replay-badge" aria-hidden="true"><span class="replay-badge-mark"></span>Replay</span>
+                <span class="replay-minute" aria-hidden="true">33'</span>
+              </figure>
+              <div class="l3 mr-l3">
+                <div class="l3-head"><p class="l3-name">RMC Sport</p><p class="l3-strap"><span>2020</span><span>Media & Broadcast</span></p></div>
+                <p class="l3-desc">End-to-end OTT platform for Altice Media: live channels, on-demand replays, and documentaries across TV, web, and mobile.</p>
               </div>
-              <p class="g-hint"><span class="label">Scroll or hover to browse</span><span class="g-count" aria-hidden="true"><b>01</b><i> / 06</i></span></p>
             </div>
-            <div class="acc">
-          <button type="button" class="acc-panel hoverable" data-full="../images/rmc-sport/gallery-1.webp" data-alt="RMC Sport on TV, laptop and phone, featuring Real Madrid v Atlético and sport categories" aria-label="View image 01 of 06 full screen: RMC Sport on TV, laptop and phone, featuring Real Madrid v Atlético and sport categories">
-            <img src="../images/rmc-sport/gallery-1.webp" alt="" loading="eager" decoding="async" />
-            <span class="acc-num" aria-hidden="true">(01)</span>
-            <span class="acc-cap" aria-hidden="true"><b>(01)</b>View full screen<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></i></span>
-          </button>
-          <button type="button" class="acc-panel hoverable" data-full="../images/rmc-sport/gallery-2.webp" data-alt="RMC Sport wireframes for the app and TV screens, laid out at an angle" aria-label="View image 02 of 06 full screen: RMC Sport wireframes for the app and TV screens, laid out at an angle">
-            <img src="../images/rmc-sport/gallery-2.webp" alt="" loading="lazy" decoding="async" />
-            <span class="acc-num" aria-hidden="true">(02)</span>
-            <span class="acc-cap" aria-hidden="true"><b>(02)</b>View full screen<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></i></span>
-          </button>
-          <button type="button" class="acc-panel hoverable" data-full="../images/rmc-sport/gallery-3.webp" data-alt="RMC Sport TV app on three screens: live match with score bar, league tables and line-ups" aria-label="View image 03 of 06 full screen: RMC Sport TV app on three screens: live match with score bar, league tables and line-ups">
-            <img src="../images/rmc-sport/gallery-3.webp" alt="" loading="lazy" decoding="async" />
-            <span class="acc-num" aria-hidden="true">(03)</span>
-            <span class="acc-cap" aria-hidden="true"><b>(03)</b>View full screen<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></i></span>
-          </button>
-          <button type="button" class="acc-panel hoverable" data-full="../images/rmc-sport/gallery-4.webp" data-alt="RMC Sport on two tablets: Manchester City v Chelsea feature and the match schedule" aria-label="View image 04 of 06 full screen: RMC Sport on two tablets: Manchester City v Chelsea feature and the match schedule">
-            <img src="../images/rmc-sport/gallery-4.webp" alt="" loading="lazy" decoding="async" />
-            <span class="acc-num" aria-hidden="true">(04)</span>
-            <span class="acc-cap" aria-hidden="true"><b>(04)</b>View full screen<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></i></span>
-          </button>
-          <button type="button" class="acc-panel hoverable" data-full="../images/rmc-sport/gallery-5.webp" data-alt="RMC Sport website on two laptops: Football hub and Champions League page" aria-label="View image 05 of 06 full screen: RMC Sport website on two laptops: Football hub and Champions League page">
-            <img src="../images/rmc-sport/gallery-5.webp" alt="" loading="lazy" decoding="async" />
-            <span class="acc-num" aria-hidden="true">(05)</span>
-            <span class="acc-cap" aria-hidden="true"><b>(05)</b>View full screen<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></i></span>
-          </button>
-          <button type="button" class="acc-panel hoverable" data-full="../images/rmc-sport/gallery-6.webp" data-alt="RMC Sport app on many phones: live matches, Champions League and the programme guide" aria-label="View image 06 of 06 full screen: RMC Sport app on many phones: live matches, Champions League and the programme guide">
-            <img src="../images/rmc-sport/gallery-6.webp" alt="" loading="lazy" decoding="async" />
-            <span class="acc-num" aria-hidden="true">(06)</span>
-            <span class="acc-cap" aria-hidden="true"><b>(06)</b>View full screen<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></i></span>
-          </button>
+            <div class="mr-sheet" aria-label="Team sheet">
+              <dl class="mr-facts">
+              <div><dt>Client</dt><dd>Altice Media / RMC Sport</dd></div>
+              <div><dt>Year</dt><dd>2020</dd></div>
+              <div><dt>Role</dt><dd>Creative Director</dd></div>
+              </dl>
+              <div class="mr-lineup">
+                <p class="mr-sheet-label" id="rmc-sport-lineup">Line-up</p>
+                <ol aria-labelledby="rmc-sport-lineup">
+              <li><span class="mr-no">01</span><span class="mr-pos">Creative Direction</span></li>
+              <li><span class="mr-no">02</span><span class="mr-pos">UI/UX Design</span></li>
+              <li><span class="mr-no">03</span><span class="mr-pos">Web</span></li>
+              <li><span class="mr-no">04</span><span class="mr-pos">App</span></li>
+              <li><span class="mr-no">05</span><span class="mr-pos">TV</span></li>
+                </ol>
+              </div>
             </div>
           </div>
+        </section>
+
+        <div class="mr-chapters">
+            <section class="mr-ch" id="brief" aria-labelledby="rmc-sport-brief">
+              <p class="mr-ch-tag"><span class="mr-ch-min">34'</span><span>Team talk</span><span>Brief</span></p>
+              <h2 class="mr-ch-title" id="rmc-sport-brief">Building <span class="accent">an OTT platform</span> from the ground up.</h2>
+              <p class="mr-ch-text">When Altice Media acquired premium sports broadcasting rights in France, they needed an entirely new streaming platform. Fast. RMC Sport had to launch as a credible challenger to established players, delivering live channels, on-demand replays, highlights, and documentaries across every screen: mobile, tablet, web, and connected TV.</p>
+            </section>
+            <section class="mr-ch" id="challenge" aria-labelledby="rmc-sport-challenge">
+              <p class="mr-ch-tag"><span class="mr-ch-min">35'</span><span>First half</span><span>Challenge</span></p>
+              <h2 class="mr-ch-title mr-ch-title--sm" id="rmc-sport-challenge">The challenge</h2>
+              <p class="mr-ch-lead"><strong>The brief was ambitious:</strong> design a complete OTT ecosystem from scratch, with a visual identity bold enough to hold its own against established streaming incumbents, flexible enough to scale across platforms with fundamentally different interaction paradigms: touch, cursor, and remote control.</p>
+            </section>
+            <section class="mr-ch" id="approach" aria-labelledby="rmc-sport-approach">
+              <p class="mr-ch-tag"><span class="mr-ch-min">37'</span><span>Second half</span><span>Approach</span></p>
+              <h2 class="mr-ch-title mr-ch-title--sm" id="rmc-sport-approach">The approach</h2>
+              <p class="mr-ch-lead">I directed the creative vision across all platforms, establishing a shared design language that adapted to each context. The TV experience prioritised lean-back browsing and full-screen immersion, while mobile focused on quick-access live scores and one-tap viewing.</p>
+            </section>
         </div>
-      </section>
 
-      <nav class="pn container" aria-label="More projects">
-        <a href="../project-the-open/" class="pn-row hoverable">
-          <span class="eyebrow">Previous project</span>
-          <span class="pn-name">The Open</span>
-          <span class="pn-thumb" aria-hidden="true"><img src="../images/the-open/card.webp" alt="" loading="lazy" /></span>
-        </a>
-        <a href="../project-scg/" class="pn-row hoverable">
-          <span class="eyebrow">Next project</span>
-          <span class="pn-name">Sydney Cricket Ground</span>
-          <span class="pn-thumb" aria-hidden="true"><img src="../images/scg/card.webp" alt="" loading="lazy" /></span>
-        </a>
-      </nav>
+        <section class="mr-hl" id="highlights" aria-labelledby="rmc-sport-hl">
+          <div class="mr-hl-pin">
+            <div class="mr-hl-stage">
+              <div class="mr-hl-head">
+                <p class="mr-ch-tag"><span class="mr-ch-min">38'</span><span>Highlights</span><span>Gallery</span></p>
+                <h2 class="mr-ch-title mr-ch-title--sm" id="rmc-sport-hl">Every angle</h2>
+                <p class="mr-hl-count" aria-hidden="true"><b>Cam 01</b><i> / 06</i></p>
+              </div>
+              <div class="acc">
+              <button type="button" class="acc-panel" data-full="../images/rmc-sport/gallery-1.webp" data-alt="RMC Sport on TV, laptop and phone, featuring Real Madrid v Atlético and sport categories" aria-label="Camera 1 of 6, view full screen: RMC Sport on TV, laptop and phone, featuring Real Madrid v Atlético and sport categories">
+                <img src="../images/rmc-sport/gallery-1.webp" alt="" loading="lazy" decoding="async" />
+                <span class="acc-cam" aria-hidden="true"><i></i>Cam 01</span>
+                <span class="acc-cap" aria-hidden="true">Full screen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+              </button>
+              <button type="button" class="acc-panel" data-full="../images/rmc-sport/gallery-2.webp" data-alt="RMC Sport wireframes for the app and TV screens, laid out at an angle" aria-label="Camera 2 of 6, view full screen: RMC Sport wireframes for the app and TV screens, laid out at an angle">
+                <img src="../images/rmc-sport/gallery-2.webp" alt="" loading="lazy" decoding="async" />
+                <span class="acc-cam" aria-hidden="true"><i></i>Cam 02</span>
+                <span class="acc-cap" aria-hidden="true">Full screen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+              </button>
+              <button type="button" class="acc-panel" data-full="../images/rmc-sport/gallery-3.webp" data-alt="RMC Sport TV app on three screens: live match with score bar, league tables and line-ups" aria-label="Camera 3 of 6, view full screen: RMC Sport TV app on three screens: live match with score bar, league tables and line-ups">
+                <img src="../images/rmc-sport/gallery-3.webp" alt="" loading="lazy" decoding="async" />
+                <span class="acc-cam" aria-hidden="true"><i></i>Cam 03</span>
+                <span class="acc-cap" aria-hidden="true">Full screen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+              </button>
+              <button type="button" class="acc-panel" data-full="../images/rmc-sport/gallery-4.webp" data-alt="RMC Sport on two tablets: Manchester City v Chelsea feature and the match schedule" aria-label="Camera 4 of 6, view full screen: RMC Sport on two tablets: Manchester City v Chelsea feature and the match schedule">
+                <img src="../images/rmc-sport/gallery-4.webp" alt="" loading="lazy" decoding="async" />
+                <span class="acc-cam" aria-hidden="true"><i></i>Cam 04</span>
+                <span class="acc-cap" aria-hidden="true">Full screen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+              </button>
+              <button type="button" class="acc-panel" data-full="../images/rmc-sport/gallery-5.webp" data-alt="RMC Sport website on two laptops: Football hub and Champions League page" aria-label="Camera 5 of 6, view full screen: RMC Sport website on two laptops: Football hub and Champions League page">
+                <img src="../images/rmc-sport/gallery-5.webp" alt="" loading="lazy" decoding="async" />
+                <span class="acc-cam" aria-hidden="true"><i></i>Cam 05</span>
+                <span class="acc-cap" aria-hidden="true">Full screen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+              </button>
+              <button type="button" class="acc-panel" data-full="../images/rmc-sport/gallery-6.webp" data-alt="RMC Sport app on many phones: live matches, Champions League and the programme guide" aria-label="Camera 6 of 6, view full screen: RMC Sport app on many phones: live matches, Champions League and the programme guide">
+                <img src="../images/rmc-sport/gallery-6.webp" alt="" loading="lazy" decoding="async" />
+                <span class="acc-cam" aria-hidden="true"><i></i>Cam 06</span>
+                <span class="acc-cap" aria-hidden="true">Full screen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+              </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <nav class="mr-end" aria-label="More replays">
+            <a class="mr-next" href="../project-scg/" data-replay-next data-minute="39">
+              <span class="mr-next-label">Next fixture</span>
+              <span class="mr-next-min">39'</span>
+              <span class="mr-next-name">Sydney Cricket Ground</span>
+              <span class="mr-next-cat">Sports Venue</span>
+              <span class="mr-next-thumb" aria-hidden="true"><img src="../images/scg/card.webp" alt="" loading="lazy" /></span>
+              <span class="mr-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H19M19 12L12 5M19 12L12 19" /></svg></span>
+            </a>
+            <a class="mr-prev" href="../project-the-open/" data-replay-next data-minute="28"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M5 12L12 19M5 12L12 5" /></svg><span>Previous replay</span><b>The Open</b></a>
+        </nav>
+      </article>
     </main>
-
-    <footer class="footer">
-      <div class="container footer-inner">
-        <p class="footer-copy">&copy; 2026 Nicolas Bousset. All rights reserved.</p>
-        <ul class="footer-links">
-          <li><a href="https://www.linkedin.com/in/nicolas-bousset-43657762/" target="_blank" rel="noopener noreferrer" class="hoverable">LinkedIn</a></li>
-          <li><a href="https://www.behance.net/NicolasBousset/projects" target="_blank" rel="noopener noreferrer" class="hoverable">Behance</a></li>
-        </ul>
-      </div>
-    </footer>
-
-    <script src="../assets/project.js" defer></script>
+    <script src="../assets/vendor/gsap.min.js" defer></script>
+    <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="../assets/vendor/lenis.min.js" defer></script>
+    <script src="../assets/replay.js" defer></script>
   </body>
 </html>

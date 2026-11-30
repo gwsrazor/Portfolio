@@ -25,10 +25,12 @@
   <meta name="twitter:title" content="The Open: Nicolas Bousset">
   <meta name="twitter:description" content="Case study: The Open. Championship app for golf's oldest major: real-time leaderboards, live content, and editorial depth.">
   <meta name="twitter:image" content="https://nicolas-bousset.com/images/the-open/cover.webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/project.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/live.css" />
+    <link rel="stylesheet" href="../assets/replay.css" />
+    <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,145 +50,132 @@
   }
   </script>
   </head>
-  <body>
-    <div class="progress" aria-hidden="true"></div>
+  <body class="is-replay-page">
+    <a class="skip" href="#main">Skip to content</a>
     <div class="grain" aria-hidden="true"></div>
-    <div class="cursor" aria-hidden="true"></div>
-    <div class="cursor-dot" aria-hidden="true"></div>
+    <main id="main">
+      <article class="mr" data-replay="the-open" data-minute="28" data-end="33" aria-labelledby="the-open-title">
+        <header class="mr-bug">
+          <a class="bug-logo" href="../" data-replay-exit="work"><img src="../logo.svg" alt="Nicolas Bousset, back to the match" width="36" height="28" /></a>
+          <span class="bug-live mr-live"><span class="replay-badge-mark" aria-hidden="true"></span>Replay</span>
+          <span class="bug-clock" aria-hidden="true" data-replay-clock>28:00</span>
+          <span class="mr-bug-name" aria-hidden="true">The Open</span>
+          <a class="mr-close" href="../#work" data-replay-exit="work"><span>Back to the match</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg></a>
+        </header>
 
-    <nav class="nav" aria-label="Main navigation">
-      <div class="container nav-inner">
-        <a href="../" class="nav-logo hoverable"><img src="../logo.svg" alt="NB." width="47" height="36" /></a>
-        <a href="../#work" class="back-link hoverable"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M5 12L12 19M5 12L12 5" /></svg> All Projects</a>
-      </div>
-    </nav>
-
-    <main>
-      <header class="hero container">
-        <div class="hero-top">
-          <p class="eyebrow">UI/UX Design · 2021</p>
-          <p class="label">Case 05 / 08</p>
-        </div>
-        <div class="hero-grid">
-          <h1 class="hero-title" aria-label="The Open" style="--fit-d: 10; --fit-m: 14">
-          <span class="line"><span>The</span></span>
-          <span class="line"><span><em class="accent">Open</em></span></span>
-          </h1>
-          <div class="hero-side">
-            <p class="hero-sub">Digital experience for golf's oldest major championship: real-time scores, live content, and editorial depth, all from mobile.</p>
-            <p class="label" id="deliverables">Deliverables</p>
-            <ul class="tags" role="list" aria-labelledby="deliverables"><li class="tag">UI/UX Design</li><li class="tag">App</li></ul>
-          </div>
-        </div>
-        <div class="facts reveal-stagger">
-          <div class="fact"><p class="label">Client</p><p class="fact-value">The R&amp;A</p></div>
-          <div class="fact"><p class="label">Year</p><p class="fact-value">2021</p></div>
-          <div class="fact"><p class="label">Role</p><p class="fact-value">UI/UX Designer</p></div>
-        </div>
-        <div class="cover reveal">
-          <img src="../images/the-open/cover.webp" alt="The Open logo for the 148th Championship at Royal Portrush, over the app&#x27;s leaderboard and news screens" width="2544" height="1090" fetchpriority="high" />
-        </div>
-      </header>
-
-      <section class="body" aria-label="Case study">
-        <div class="container body-grid">
-        <nav class="rail" aria-label="Chapters">
-          <p class="label">Chapters</p>
-          <ol>
-            <li><a href="#brief" class="hoverable active"><span>01</span>Brief</a></li>
-            <li><a href="#challenge" class="hoverable"><span>02</span>Challenge</a></li>
-            <li><a href="#approach" class="hoverable"><span>03</span>Approach</a></li>
-            <li><a href="#gallery" class="hoverable"><span>04</span>Gallery</a></li>
-          </ol>
-        </nav>
-          <div class="chapters">
-            <section class="chapter" id="brief" data-chapter aria-labelledby="brief-title">
-              <p class="ch-num"><b>01</b><span>Brief</span></p>
-              <h2 class="ch-title reveal" id="brief-title">Honouring tradition through <span class="accent">modern craft</span> in digital.</h2>
-              <p class="ch-text reveal">The Open Championship carries over 150 years of history: it's golf's original major, and its digital experience needed to reflect that legacy while serving a mobile-first audience that follows every shot on their phone. The R&amp;A wanted an app that felt as premium as the event itself, serving fans both on the links and watching from home.</p>
-            </section>
-            <section class="chapter" id="challenge" data-chapter aria-labelledby="challenge-title">
-              <h2 class="ch-num" id="challenge-title"><b>02</b><span>Challenge</span></h2>
-              <p class="ch-lead reveal"><strong>The objective:</strong> design a championship app that combined real-time leaderboard data, hole-by-hole scoring, and live video with the editorial depth and visual richness that The Open's heritage demands. Every detail, from typography to transitions, had to be deliberate.</p>
-            </section>
-            <section class="chapter" id="approach" data-chapter aria-labelledby="approach-title">
-              <h2 class="ch-num" id="approach-title"><b>03</b><span>Approach</span></h2>
-              <p class="ch-lead reveal">I designed the end-to-end experience across the app, from the tournament hub and interactive course maps to player profiles and push notification flows. The visual language drew from The Open's brand identity while carving out a cleaner digital language faithful to the championship's character.</p>
-            </section>
-          </div>
-        </div>
-      </section>
-
-      <section class="gallery" id="gallery" data-chapter aria-label="Project gallery">
-        <div class="acc-pin">
-          <div class="acc-sticky">
-            <div class="container g-head">
-              <div>
-                <p class="ch-num"><b>04</b><span>Gallery</span></p>
-                <h2 class="ch-title">Project <span class="accent">gallery</span></h2>
+        <section class="mr-hero" aria-label="Kick-off">
+          <div class="mr-stage">
+            <div class="mr-kick">
+              <p class="mr-eyebrow">UI/UX Design · 2021</p>
+              <p class="mr-case">Replay 05 / 08</p>
+            </div>
+            <h1 class="mr-title" id="the-open-title" aria-label="The Open" style="--fit: 9.5"><span class="w"><span>The</span></span><span class="w"><span><em>Open</em></span></span></h1>
+            <div class="mr-shot">
+              <figure class="replay-frame mr-frame">
+                <img src="../images/the-open/cover.webp" alt="The Open logo for the 148th Championship at Royal Portrush, over the app&#x27;s leaderboard and news screens" width="2544" height="1090" fetchpriority="high" />
+                <span class="replay-badge" aria-hidden="true"><span class="replay-badge-mark"></span>Replay</span>
+                <span class="replay-minute" aria-hidden="true">28'</span>
+              </figure>
+              <div class="l3 mr-l3">
+                <div class="l3-head"><p class="l3-name">The Open</p><p class="l3-strap"><span>2021</span><span>Competition</span></p></div>
+                <p class="l3-desc">Digital experience for golf's oldest major championship: real-time scores, live content, and editorial depth, all from mobile.</p>
               </div>
-              <p class="g-hint"><span class="label">Scroll or hover to browse</span><span class="g-count" aria-hidden="true"><b>01</b><i> / 06</i></span></p>
             </div>
-            <div class="acc">
-          <button type="button" class="acc-panel hoverable" data-full="../images/the-open/gallery-1.webp" data-alt="The Open app on three phones: highlights, home leaderboard and a news story" aria-label="View image 01 of 06 full screen: The Open app on three phones: highlights, home leaderboard and a news story">
-            <img src="../images/the-open/gallery-1.webp" alt="" loading="eager" decoding="async" />
-            <span class="acc-num" aria-hidden="true">(01)</span>
-            <span class="acc-cap" aria-hidden="true"><b>(01)</b>View full screen<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></i></span>
-          </button>
-          <button type="button" class="acc-panel hoverable" data-full="../images/the-open/gallery-2.webp" data-alt="The Open app on three phones: onboarding, sign-in and choosing favourite players" aria-label="View image 02 of 06 full screen: The Open app on three phones: onboarding, sign-in and choosing favourite players">
-            <img src="../images/the-open/gallery-2.webp" alt="" loading="lazy" decoding="async" />
-            <span class="acc-num" aria-hidden="true">(02)</span>
-            <span class="acc-cap" aria-hidden="true"><b>(02)</b>View full screen<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></i></span>
-          </button>
-          <button type="button" class="acc-panel hoverable" data-full="../images/the-open/gallery-3.webp" data-alt="The Open app on four phones: player grid, scorecards and the leaderboard" aria-label="View image 03 of 06 full screen: The Open app on four phones: player grid, scorecards and the leaderboard">
-            <img src="../images/the-open/gallery-3.webp" alt="" loading="lazy" decoding="async" />
-            <span class="acc-num" aria-hidden="true">(03)</span>
-            <span class="acc-cap" aria-hidden="true"><b>(03)</b>View full screen<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></i></span>
-          </button>
-          <button type="button" class="acc-panel hoverable" data-full="../images/the-open/gallery-4.webp" data-alt="The Open app on two phones: full leaderboard and a player&#x27;s expanded hole-by-hole scorecard" aria-label="View image 04 of 06 full screen: The Open app on two phones: full leaderboard and a player&#x27;s expanded hole-by-hole scorecard">
-            <img src="../images/the-open/gallery-4.webp" alt="" loading="lazy" decoding="async" />
-            <span class="acc-num" aria-hidden="true">(04)</span>
-            <span class="acc-cap" aria-hidden="true"><b>(04)</b>View full screen<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></i></span>
-          </button>
-          <button type="button" class="acc-panel hoverable" data-full="../images/the-open/gallery-5.webp" data-alt="The Open app on four phones: digital tickets with QR codes and the My Tickets wallet" aria-label="View image 05 of 06 full screen: The Open app on four phones: digital tickets with QR codes and the My Tickets wallet">
-            <img src="../images/the-open/gallery-5.webp" alt="" loading="lazy" decoding="async" />
-            <span class="acc-num" aria-hidden="true">(05)</span>
-            <span class="acc-cap" aria-hidden="true"><b>(05)</b>View full screen<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></i></span>
-          </button>
-          <button type="button" class="acc-panel hoverable" data-full="../images/the-open/gallery-6.webp" data-alt="The Open app on three phones: Hole Seventeen guide, Tiger Woods scorecard and favourite players" aria-label="View image 06 of 06 full screen: The Open app on three phones: Hole Seventeen guide, Tiger Woods scorecard and favourite players">
-            <img src="../images/the-open/gallery-6.webp" alt="" loading="lazy" decoding="async" />
-            <span class="acc-num" aria-hidden="true">(06)</span>
-            <span class="acc-cap" aria-hidden="true"><b>(06)</b>View full screen<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></i></span>
-          </button>
+            <div class="mr-sheet" aria-label="Team sheet">
+              <dl class="mr-facts">
+              <div><dt>Client</dt><dd>The R&amp;A</dd></div>
+              <div><dt>Year</dt><dd>2021</dd></div>
+              <div><dt>Role</dt><dd>UI/UX Designer</dd></div>
+              </dl>
+              <div class="mr-lineup">
+                <p class="mr-sheet-label" id="the-open-lineup">Line-up</p>
+                <ol aria-labelledby="the-open-lineup">
+              <li><span class="mr-no">01</span><span class="mr-pos">UI/UX Design</span></li>
+              <li><span class="mr-no">02</span><span class="mr-pos">App</span></li>
+                </ol>
+              </div>
             </div>
           </div>
+        </section>
+
+        <div class="mr-chapters">
+            <section class="mr-ch" id="brief" aria-labelledby="the-open-brief">
+              <p class="mr-ch-tag"><span class="mr-ch-min">29'</span><span>Team talk</span><span>Brief</span></p>
+              <h2 class="mr-ch-title" id="the-open-brief">Honouring tradition through <span class="accent">modern craft</span> in digital.</h2>
+              <p class="mr-ch-text">The Open Championship carries over 150 years of history: it's golf's original major, and its digital experience needed to reflect that legacy while serving a mobile-first audience that follows every shot on their phone. The R&amp;A wanted an app that felt as premium as the event itself, serving fans both on the links and watching from home.</p>
+            </section>
+            <section class="mr-ch" id="challenge" aria-labelledby="the-open-challenge">
+              <p class="mr-ch-tag"><span class="mr-ch-min">30'</span><span>First half</span><span>Challenge</span></p>
+              <h2 class="mr-ch-title mr-ch-title--sm" id="the-open-challenge">The challenge</h2>
+              <p class="mr-ch-lead"><strong>The objective:</strong> design a championship app that combined real-time leaderboard data, hole-by-hole scoring, and live video with the editorial depth and visual richness that The Open's heritage demands. Every detail, from typography to transitions, had to be deliberate.</p>
+            </section>
+            <section class="mr-ch" id="approach" aria-labelledby="the-open-approach">
+              <p class="mr-ch-tag"><span class="mr-ch-min">31'</span><span>Second half</span><span>Approach</span></p>
+              <h2 class="mr-ch-title mr-ch-title--sm" id="the-open-approach">The approach</h2>
+              <p class="mr-ch-lead">I designed the end-to-end experience across the app, from the tournament hub and interactive course maps to player profiles and push notification flows. The visual language drew from The Open's brand identity while carving out a cleaner digital language faithful to the championship's character.</p>
+            </section>
         </div>
-      </section>
 
-      <nav class="pn container" aria-label="More projects">
-        <a href="../project-qatar-2022/" class="pn-row hoverable">
-          <span class="eyebrow">Previous project</span>
-          <span class="pn-name">Qatar 2022</span>
-          <span class="pn-thumb" aria-hidden="true"><img src="../images/qatar-2022/card.webp" alt="" loading="lazy" /></span>
-        </a>
-        <a href="../project-rmc-sport/" class="pn-row hoverable">
-          <span class="eyebrow">Next project</span>
-          <span class="pn-name">RMC Sport</span>
-          <span class="pn-thumb" aria-hidden="true"><img src="../images/rmc-sport/card.webp" alt="" loading="lazy" /></span>
-        </a>
-      </nav>
+        <section class="mr-hl" id="highlights" aria-labelledby="the-open-hl">
+          <div class="mr-hl-pin">
+            <div class="mr-hl-stage">
+              <div class="mr-hl-head">
+                <p class="mr-ch-tag"><span class="mr-ch-min">32'</span><span>Highlights</span><span>Gallery</span></p>
+                <h2 class="mr-ch-title mr-ch-title--sm" id="the-open-hl">Every angle</h2>
+                <p class="mr-hl-count" aria-hidden="true"><b>Cam 01</b><i> / 06</i></p>
+              </div>
+              <div class="acc">
+              <button type="button" class="acc-panel" data-full="../images/the-open/gallery-1.webp" data-alt="The Open app on three phones: highlights, home leaderboard and a news story" aria-label="Camera 1 of 6, view full screen: The Open app on three phones: highlights, home leaderboard and a news story">
+                <img src="../images/the-open/gallery-1.webp" alt="" loading="lazy" decoding="async" />
+                <span class="acc-cam" aria-hidden="true"><i></i>Cam 01</span>
+                <span class="acc-cap" aria-hidden="true">Full screen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+              </button>
+              <button type="button" class="acc-panel" data-full="../images/the-open/gallery-2.webp" data-alt="The Open app on three phones: onboarding, sign-in and choosing favourite players" aria-label="Camera 2 of 6, view full screen: The Open app on three phones: onboarding, sign-in and choosing favourite players">
+                <img src="../images/the-open/gallery-2.webp" alt="" loading="lazy" decoding="async" />
+                <span class="acc-cam" aria-hidden="true"><i></i>Cam 02</span>
+                <span class="acc-cap" aria-hidden="true">Full screen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+              </button>
+              <button type="button" class="acc-panel" data-full="../images/the-open/gallery-3.webp" data-alt="The Open app on four phones: player grid, scorecards and the leaderboard" aria-label="Camera 3 of 6, view full screen: The Open app on four phones: player grid, scorecards and the leaderboard">
+                <img src="../images/the-open/gallery-3.webp" alt="" loading="lazy" decoding="async" />
+                <span class="acc-cam" aria-hidden="true"><i></i>Cam 03</span>
+                <span class="acc-cap" aria-hidden="true">Full screen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+              </button>
+              <button type="button" class="acc-panel" data-full="../images/the-open/gallery-4.webp" data-alt="The Open app on two phones: full leaderboard and a player&#x27;s expanded hole-by-hole scorecard" aria-label="Camera 4 of 6, view full screen: The Open app on two phones: full leaderboard and a player&#x27;s expanded hole-by-hole scorecard">
+                <img src="../images/the-open/gallery-4.webp" alt="" loading="lazy" decoding="async" />
+                <span class="acc-cam" aria-hidden="true"><i></i>Cam 04</span>
+                <span class="acc-cap" aria-hidden="true">Full screen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+              </button>
+              <button type="button" class="acc-panel" data-full="../images/the-open/gallery-5.webp" data-alt="The Open app on four phones: digital tickets with QR codes and the My Tickets wallet" aria-label="Camera 5 of 6, view full screen: The Open app on four phones: digital tickets with QR codes and the My Tickets wallet">
+                <img src="../images/the-open/gallery-5.webp" alt="" loading="lazy" decoding="async" />
+                <span class="acc-cam" aria-hidden="true"><i></i>Cam 05</span>
+                <span class="acc-cap" aria-hidden="true">Full screen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+              </button>
+              <button type="button" class="acc-panel" data-full="../images/the-open/gallery-6.webp" data-alt="The Open app on three phones: Hole Seventeen guide, Tiger Woods scorecard and favourite players" aria-label="Camera 6 of 6, view full screen: The Open app on three phones: Hole Seventeen guide, Tiger Woods scorecard and favourite players">
+                <img src="../images/the-open/gallery-6.webp" alt="" loading="lazy" decoding="async" />
+                <span class="acc-cam" aria-hidden="true"><i></i>Cam 06</span>
+                <span class="acc-cap" aria-hidden="true">Full screen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+              </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <nav class="mr-end" aria-label="More replays">
+            <a class="mr-next" href="../project-rmc-sport/" data-replay-next data-minute="33">
+              <span class="mr-next-label">Next fixture</span>
+              <span class="mr-next-min">33'</span>
+              <span class="mr-next-name">RMC Sport</span>
+              <span class="mr-next-cat">Media & Broadcast</span>
+              <span class="mr-next-thumb" aria-hidden="true"><img src="../images/rmc-sport/card.webp" alt="" loading="lazy" /></span>
+              <span class="mr-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H19M19 12L12 5M19 12L12 19" /></svg></span>
+            </a>
+            <a class="mr-prev" href="../project-qatar-2022/" data-replay-next data-minute="22"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M5 12L12 19M5 12L12 5" /></svg><span>Previous replay</span><b>Qatar 2022</b></a>
+        </nav>
+      </article>
     </main>
-
-    <footer class="footer">
-      <div class="container footer-inner">
-        <p class="footer-copy">&copy; 2026 Nicolas Bousset. All rights reserved.</p>
-        <ul class="footer-links">
-          <li><a href="https://www.linkedin.com/in/nicolas-bousset-43657762/" target="_blank" rel="noopener noreferrer" class="hoverable">LinkedIn</a></li>
-          <li><a href="https://www.behance.net/NicolasBousset/projects" target="_blank" rel="noopener noreferrer" class="hoverable">Behance</a></li>
-        </ul>
-      </div>
-    </footer>
-
-    <script src="../assets/project.js" defer></script>
+    <script src="../assets/vendor/gsap.min.js" defer></script>
+    <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="../assets/vendor/lenis.min.js" defer></script>
+    <script src="../assets/replay.js" defer></script>
   </body>
 </html>
