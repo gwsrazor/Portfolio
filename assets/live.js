@@ -60,6 +60,32 @@
     $(".sr-only", tickerBtn).textContent = paused ? "Play ticker" : "Pause ticker";
   });
 
+  /* ── Extra time: the fourth official's board ─ */
+  const extra = $(".extra");
+  const board = $(".extra-board");
+  const extraPanel = $("#extra-time");
+  let extraOpen = false;
+  extraPanel.hidden = true;
+  board.addEventListener("click", () => {
+    extraOpen = !extraOpen;
+    extraPanel.hidden = !extraOpen;
+    board.setAttribute("aria-expanded", String(extraOpen));
+    $(".sr-only", board).textContent = extraOpen ? "Hide extra time" : "Show extra time";
+    extra.classList.toggle("is-open", extraOpen);
+    if (typeof measure === "function") measure();
+    if (!extraOpen) return tick();
+    const animate = typeof window.gsap !== "undefined" && !reduce.matches;
+    if (animate) {
+      gsap.fromTo($$(".l3", extraPanel), { "--r": 0, y: 24 }, { "--r": 1, y: 0, duration: 0.7, ease: "power2.out", stagger: 0.14 });
+    }
+    if (lenis) {
+      lenis.resize(); // the page just grew
+      lenis.scrollTo(extraPanel, { offset: -120, duration: 1.2 });
+    }
+    else extraPanel.scrollIntoView({ behavior: animate ? "smooth" : "auto", block: "start" });
+    tick();
+  });
+
   // In-page links: scroll, then hand focus to the target for keyboard users.
   $$('a[href^="#"]').forEach((a) => {
     a.addEventListener("click", (e) => {
@@ -124,7 +150,7 @@
     else if (mid < about) text = fmt(lerpAnchors(mid, firstHalf));
     else if (mid < exp) text = "HT";
     else if (mid < contact) text = fmt(45 + (45 * (mid - exp)) / (contact - exp));
-    else text = "FT";
+    else text = extraOpen ? "90+3" : "FT";
     if (text !== lastText) {
       clock.textContent = text;
       lastText = text;
@@ -135,7 +161,10 @@
       if (mid >= t) idx = i;
     });
     // The last chapter is short: count it once its top enters the lower third of the screen.
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) idx = sections.length - 1;
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      idx = sections.length - 1;
+      extra.classList.add("is-called"); // the board goes up once the visitor reaches the final whistle
+    }
     const id = sections[idx].id;
     if (id !== lastChapter) {
       navLinks.forEach((l) => {
