@@ -300,6 +300,21 @@
       const off = lenis.on("scroll", tick);
       if (typeof off === "function") cleanups.push(off);
     } else on(scrollTarget, "scroll", tick, { passive: true });
+    /* The sticky stage is a full screen tall, so the gallery leaves empty room under it.
+       Pull the end board up into that room so the whistle follows the gallery closely. */
+    const fitEnd = () => {
+      if (!pin || !acc) return;
+      const stage = pin.firstElementChild;
+      let slack = 0;
+      if (wide.matches) {
+        let y = 0, el = acc;
+        for (; el && el !== stage; el = el.offsetParent) y += el.offsetTop;
+        if (el === stage) slack = Math.max(0, stage.clientHeight - (y + acc.offsetHeight));
+      }
+      article.style.setProperty("--hl-slack", slack.toFixed(0) + "px");
+    };
+    fitEnd();
+    on(window, "resize", fitEnd);
     on(window, "resize", tick);
     tick();
 
