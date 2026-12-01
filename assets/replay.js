@@ -395,11 +395,28 @@
             .to(cursor, { x: "+=" + 140, y: "+=" + 70, opacity: 0, duration: 0.06, ease: "power1.in" }, 0.7)
             .to({}, { duration: 0.05 }, 0.75);
         } else {
-          $$(".wire", stage).forEach((w) => w.remove());
-          gsap
-            .timeline({ delay: 0.3, defaults: { ease: "power3.out" } })
-            .fromTo([frame, l3, sheet], { y: 28, opacity: 0, "--r": 0 }, { y: 0, opacity: 1, "--r": 1, duration: 0.8, stagger: 0.12 }, 0.1)
-            .fromTo($$(".mr-lineup li", sheet), { "--r": 0 }, { "--r": 1, duration: 0.4, stagger: 0.06 }, 0.5);
+          // Phones and short screens: no pinned hold. The pieces stack taller than one screen, so a held,
+          // scroll-scrubbed drag would happen partly off screen and feel like scroll-jacking on touch.
+          // The same draft to on-air build plays on its own instead, each piece as it comes into view.
+          const intro = gsap
+            .timeline({ delay: 0.45, defaults: { ease: "power3.out" } })
+            .fromTo(frame, { y: 36, scale: 0.96, opacity: 0, "--r": 0, "--lift": 1 }, { y: 0, scale: 1, opacity: 1, duration: 0.7 }, 0)
+            .to(frame, { "--lift": 0, duration: 0.35, ease: "power2.in" }, 0.55)
+            .to(frame, { "--r": 1, duration: 0.8, ease: "power1.inOut" }, 0.95)
+            .fromTo(l3, { x: () => -Math.min(vw(40), 220), opacity: 0, "--r": 0, "--lift": 1 }, { x: 0, opacity: 1, duration: 0.65 }, 1.15)
+            .to(l3, { "--lift": 0, duration: 0.3, ease: "power2.in" }, 1.6)
+            .to(l3, { "--r": 1, duration: 0.6, ease: "power1.inOut" }, 1.85);
+          // The team sheet follows the lower third when it is already on screen, otherwise it waits for the scroll
+          const sheetInView = sheet.getBoundingClientRect().top < (scroller ? scroller.getBoundingClientRect().top : 0) + vh(88);
+          const sheetTl = sheetInView
+            ? gsap.timeline({ defaults: { ease: "power3.out" } })
+            : gsap.timeline({ defaults: { ease: "power3.out" }, scrollTrigger: st({ trigger: sheet, start: "top 88%", toggleActions: "play none none none" }) });
+          if (sheetInView) intro.add(sheetTl, 2.1);
+          sheetTl
+            .fromTo(sheet, { y: 40, opacity: 0, "--r": 0, "--lift": 1 }, { y: 0, opacity: 1, duration: 0.6 }, 0)
+            .to(sheet, { "--lift": 0, duration: 0.3, ease: "power2.in" }, 0.45)
+            .to(sheet, { "--r": 1, duration: 0.6, ease: "power1.inOut" }, 0.7)
+            .fromTo($$(".mr-lineup li", sheet), { "--r": 0 }, { "--r": 1, duration: 0.35, stagger: 0.09 }, 0.9);
         }
 
         // Chapters: each one renders as it reaches the middle of the screen

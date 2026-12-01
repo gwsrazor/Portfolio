@@ -170,6 +170,12 @@
 .mr-l3 .l3-desc {
   font-size: 0.92rem;
 }
+@media (max-width: 1023px) {
+  /* The cover is short on a phone: only the strap overlaps its edge */
+  .mr-l3 {
+    margin-top: -0.9rem;
+  }
+}
 
 .mr-sheet {
   display: grid;
