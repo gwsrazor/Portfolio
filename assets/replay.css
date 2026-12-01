@@ -256,7 +256,7 @@
 .mr-chapters::after {
   content: "";
   position: absolute;
-  top: clamp(2rem, 6vh, 4rem);
+  top: calc(clamp(2rem, 6vh, 4rem) + 1.2rem); /* starts at the first chip's centre */
   bottom: calc(var(--reach, 0px) * -1);
   left: calc(var(--gutter) + 1.2rem);
   width: 1px;
@@ -548,6 +548,9 @@
   outline-offset: -3px;
 }
 @media (min-width: 769px) {
+  .mr-hl {
+    margin-top: 0; /* the sticky stage already clears the bug */
+  }
   .mr-hl-pin {
     height: 280svh;
   }
