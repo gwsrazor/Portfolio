@@ -53,6 +53,18 @@
   /* ── Ticker pause control ──────────────────── */
   const ticker = $(".ticker");
   const tickerBtn = $(".ticker-toggle");
+  // With reduced motion the ticker becomes a scrollable strip, so keyboards need to reach it
+  const tickerWindow = $(".ticker-window");
+  const syncTickerFocus = () => {
+    if (reduce.matches) tickerWindow.setAttribute("tabindex", "0");
+    else tickerWindow.removeAttribute("tabindex");
+  };
+  if (tickerWindow) {
+    tickerWindow.setAttribute("aria-label", "Specialties");
+    tickerWindow.setAttribute("role", "region");
+    syncTickerFocus();
+    reduce.addEventListener("change", syncTickerFocus);
+  }
   tickerBtn.addEventListener("click", () => {
     const paused = !ticker.classList.contains("is-paused");
     ticker.classList.toggle("is-paused", paused);

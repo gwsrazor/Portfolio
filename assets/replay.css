@@ -336,28 +336,11 @@
   color: var(--cream);
   font-size: 1.06em;
 }
-.mr-ch-title--sm {
-  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--text-secondary);
-}
-.mr-ch-text,
-.mr-ch-lead {
+.mr-ch-text {
   max-width: 60ch;
   color: var(--cream-muted);
   font-size: clamp(1.05rem, 1.35vw, 1.2rem);
   line-height: 1.65;
-}
-.mr-ch-lead {
-  max-width: 34ch;
-  color: var(--text-primary);
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(1.45rem, 2.7vw, 2.35rem);
-  line-height: 1.3;
-  letter-spacing: -0.015em;
-  text-wrap: pretty;
 }
 .mr-ch-text--lg {
   max-width: 52ch;
@@ -365,7 +348,6 @@
   font-size: clamp(1.15rem, 1.6vw, 1.4rem);
   line-height: 1.6;
 }
-.mr-ch-lead strong,
 .mr-ch-text strong {
   color: var(--cream);
   font-weight: 700;
@@ -420,13 +402,6 @@
 }
 .mr-hl-head .mr-ch-tag {
   flex-basis: 100%;
-}
-.mr-hl-head .mr-ch-title--sm {
-  color: var(--text-primary);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2rem, 4.4vw, 3.75rem);
-  letter-spacing: -0.03em;
 }
 .mr-hl-count {
   color: var(--text-secondary);
@@ -825,7 +800,6 @@
 .is-build .mr-sheet,
 .is-build .mr-ch-title,
 .is-build .mr-ch-text,
-.is-build .mr-ch-lead,
 .is-build .mr-next {
   position: relative;
 }
@@ -850,16 +824,9 @@
 .is-build .mr-ch-title .accent {
   color: color-mix(in srgb, var(--cream) calc(var(--r, 1) * 100%), #4a4642);
 }
-.is-build .mr-ch-title--sm {
-  color: color-mix(in srgb, var(--text-secondary) calc(var(--r, 1) * 100%), #3a3734);
-}
 .is-build .mr-ch-text {
   color: color-mix(in srgb, var(--cream-muted) calc(var(--r, 1) * 100%), #4a4642);
 }
-.is-build .mr-ch-lead {
-  color: color-mix(in srgb, var(--text-primary) calc(var(--r, 1) * 100%), #4a4642);
-}
-.is-build .mr-ch-lead strong,
 .is-build .mr-ch-text strong {
   color: color-mix(in srgb, var(--cream) calc(var(--r, 1) * 100%), #4a4642);
 }
@@ -944,30 +911,6 @@
   z-index: 90;
   pointer-events: none;
   background: linear-gradient(to bottom, rgb(10 10 10 / 0.94) 55%, rgb(10 10 10 / 0));
-}
-.mr-loading {
-  position: fixed;
-  top: 1rem;
-  left: var(--gutter);
-  z-index: 310;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  height: var(--bug-h);
-  padding: 0 1rem;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  color: var(--cream);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.mr-loading .bug-dot {
-  background: var(--vermillion);
-}
-.mr-loading[hidden] {
-  display: none;
 }
 /* Stinger: a vermillion wipe that cuts between the match and the replay */
 .mr-sting {

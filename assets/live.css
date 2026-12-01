@@ -805,13 +805,6 @@ body::before {
   color: var(--text-primary);
   white-space: nowrap;
 }
-.stats td.stats-words {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 1rem;
-  white-space: normal;
-  color: var(--cream);
-}
 .bio {
   display: grid;
   gap: 1.1rem;
