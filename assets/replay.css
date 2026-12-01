@@ -1015,3 +1015,17 @@ html.has-replay body {
     transition: none;
   }
 }
+/* The match line runs behind the minute chips, never over them */
+.mr-ch-tag {
+  position: relative;
+  z-index: 1;
+}
+.mr-ch-min {
+  position: relative;
+  z-index: 1;
+}
+@media (min-width: 1024px) {
+  .mr-ch .mr-ch-tag {
+    position: sticky;
+  }
+}
