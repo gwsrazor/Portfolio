@@ -42,6 +42,9 @@ html {
   color-scheme: dark;
   scrollbar-color: #2e2c2a var(--bg);
   -webkit-text-size-adjust: 100%;
+  /* Clip on the root too: body's clip alone is handed to the viewport, and Chrome on Android then
+     widens the layout viewport to fit the off-screen drag-ins, pushing the fixed ticker below the fold */
+  overflow-x: clip;
 }
 html.lenis,
 html.lenis body {
