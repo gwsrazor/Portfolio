@@ -257,7 +257,7 @@
   content: "";
   position: absolute;
   top: clamp(2rem, 6vh, 4rem);
-  bottom: 0;
+  bottom: calc(var(--reach, 0px) * -1);
   left: calc(var(--gutter) + 1.2rem);
   width: 1px;
   background: var(--border);

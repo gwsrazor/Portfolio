@@ -170,6 +170,8 @@
     const clock = $("[data-replay-clock]", article);
     const chapters = $(".mr-chapters", article);
     const pin = $(".mr-hl-pin", article);
+    const hlMin = $(".mr-hl .mr-ch-min", article);
+    const lineTop = chapters ? parseFloat(getComputedStyle(chapters, "::before").top) || 0 : 0;
     const panels = $$(".acc-panel", article);
     const camCount = $(".mr-hl-count b", article);
     const sections = $$(".mr-ch, .mr-hl", article);
@@ -248,7 +250,23 @@
       if (chapters) {
         const r = chapters.getBoundingClientRect();
         const top = scroller ? scroller.getBoundingClientRect().top : 0;
-        const fill = clamp((top + v.h * 0.6 - r.top) / Math.max(1, r.height));
+        // The line runs on past the chapters down to the Highlights chip
+        let reach = 0;
+        if (pin && hlMin) {
+          const stage = pin.firstElementChild;
+          // Offsets, not rects: the stage is sticky on desktop and the chip may be mid-reveal
+          const walk = (from, to) => {
+            let y = 0, el = from;
+            for (; el && el !== to; el = el.offsetParent) y += el.offsetTop;
+            return [y, el === to];
+          };
+          const [y, hit] = walk(hlMin, stage);
+          const off = hlMin.offsetHeight / 2 + (hit ? y : y - walk(stage, null)[0]);
+          reach = Math.max(0, pin.getBoundingClientRect().top - r.bottom + off);
+          chapters.style.setProperty("--reach", reach.toFixed(1) + "px");
+        }
+        const start = r.top + lineTop;
+        const fill = clamp((top + v.h * 0.6 - start) / Math.max(1, r.bottom + reach - start));
         chapters.style.setProperty("--fill", fill.toFixed(4));
       }
       // The chapter crossing the middle of the screen gets the vermillion chip
