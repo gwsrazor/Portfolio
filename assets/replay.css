@@ -142,7 +142,9 @@
 .mr-title .w {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.06em;
+  /* Room for descenders (the Q tail) and the italic overhang inside the reveal mask */
+  padding: 0.06em 0.08em 0.2em 0;
+  margin: -0.06em -0.08em -0.14em 0;
 }
 .mr-title .w > span {
   display: block;
