@@ -42,7 +42,7 @@ for i, (slug, year, cat, name, desc, tags, alt) in enumerate(P):
             </a>
           </article>""")
 
-ticker_items = ["Sports &amp; Medias for 10+ years", "Broadcast-First UI", "Stadium-to-Screen Products", "Design Systems at Scale", "Creative Direction", "Global Brand Identity"]
+ticker_items = ["Sports &amp; Medias for 12 years", "Broadcast-First UI", "Stadium-to-Screen Products", "Design Systems at Scale", "Creative Direction", "Global Brand Identity"]
 ticker_li = "".join(f"<li>{t}</li>" for t in ticker_items)
 
 tpl = (pathlib.Path(__file__).parent / "home.tpl.html").read_text()
